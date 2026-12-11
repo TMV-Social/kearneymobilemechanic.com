@@ -4,7 +4,7 @@
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, the bill, the prices and the builder all want the first screen; the builder takes the second screen and the hero button and the dock both point to it */
 /* Hallmark · waive 44c · the hero is an Index posture whose visual is the price frame; Isaiah's plate heads that frame, so its centre sits above the bill's by design · the reviewer asked for his face on the first screen without moving the prices */
 /* Hallmark · dismissed 23 · the vermilion is the declared committed surface: the builder band, plus the one fitted vermilion line the theme allows per screen */
-/* Hallmark · reworded "Jobs I'll drive out for" to "Prices", "Under the hood lately" to "From the last few jobs", "Before I head your way" to "Where I'll drive", "You'll be talking to me" to "Who shows up", "Text me what it's doing" to "Tell me what's wrong", "Your driveway is the shop." set as two fitted lines without the full stop, the four job names moved from h3 headings into the price list · full redesign, the facts under each are kept */
+/* Hallmark · reworded "Your driveway is the shop." to "Traveling mechanic" over "Auto trouble? I come to you", at the owner's request; "Jobs I'll drive out for" to "Prices", "Under the hood lately" to "From the last few jobs", "Before I head your way" to "Where I'll drive", "You'll be talking to me" to "Who shows up", "Text me what it's doing" to "Tell me what's wrong", the four job names moved from h3 headings into the price list · full redesign, the facts under each are kept */
 @import 'tailwindcss' source(none);
 @import './tokens.css';
 @import './base.css' layer(base);
@@ -247,7 +247,7 @@ figcaption {
 }
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
   gap: var(--space-3xl);
   align-items: center;
 }
@@ -258,7 +258,7 @@ figcaption {
   gap: var(--space-md);
   min-width: 0;
   width: 100%;
-  max-width: 32rem;
+  max-width: 27rem;
 }
 .bill {
   max-width: none;

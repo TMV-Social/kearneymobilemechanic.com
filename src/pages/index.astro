@@ -65,19 +65,18 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
       <div class="container hero__inner">
         <div class="hero__bill">
           <h1 class="bill">
-            <span class="fit" style="--fit: 31.23">
-              Your driveway
+            <span class="fit" style="--fit: 47.34">
+              Traveling
             </span>
-            <span class="fit" style="--fit: 40.91">
-              is the shop
+            <span class="fit" style="--fit: 49.27">
+              Mechanic
             </span>
           </h1>
-          <p class="fit fit--accent" style="--fit: 23.37">
-            Traveling mechanic
+          <p class="fit fit--accent" style="--fit: 16.08">
+            Auto trouble? I come to you
           </p>
           <p class="lead">
-            I’m Isaiah Kendall. I come to you within {business.area.radiusMiles}{' '}
-            miles of {business.area.base}.
+            {`I’m Isaiah Kendall, working within ${business.area.radiusMiles} miles of ${business.area.base}.`}
           </p>
           <div class="actions">
             <a class="btn" href="#quote">
@@ -131,7 +130,7 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
           <h2 id="quote-title">Tell me what’s wrong</h2>
           <p class="lead">
             Fill this in and it turns into a text to me with everything I need.
-            Rather just talk? <a href={smsHref}>Send a plain text</a> or
+            Rather just talk? <a href={smsHref}>Send a plain text</a> or{' '}
             <a href={telHref}>call</a>.
           </p>
         </div>
