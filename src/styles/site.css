@@ -500,6 +500,10 @@ select.input {
   font: 500 var(--text-lg) / 1.4 var(--font-body);
   color: var(--color-accent-ink);
 }
+.field__help {
+  font: 500 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--color-accent-ink);
+}
 .field-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

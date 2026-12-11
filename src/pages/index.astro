@@ -222,11 +222,28 @@ const reviews = business.reviews.filter(
               />
             </div>
 
+            <div class="field">
+              <label for="address">
+                <span class="step">3</span>Where’s the car?
+              </label>
+              <input
+                class="input"
+                id="address"
+                name="address"
+                type="text"
+                autocomplete="street-address"
+                placeholder="1234 Central Ave"
+                aria-describedby="address-help"
+              />
+              <p class="field__help" id="address-help">
+                Street address, or the nearest cross streets. It only goes in
+                your text to me.
+              </p>
+            </div>
+
             <div class="field-row">
               <div class="field">
-                <label for="town">
-                  <span class="step">3</span>Town
-                </label>
+                <label for="town">Town</label>
                 <select class="input" id="town" name="town">
                   {business.towns.map((town) => (
                     <option value={town.name} data-miles={town.miles}>
@@ -563,6 +580,7 @@ const reviews = business.reviews.filter(
         symptom,
         job,
         vehicle: String(data.get('vehicle') ?? '').trim(),
+        address: String(data.get('address') ?? '').trim(),
         town,
         miles,
         parked: String(data.get('parked') ?? ''),
@@ -577,6 +595,7 @@ const reviews = business.reviews.filter(
         'Hi Isaiah, I found your website.',
         `What’s going on: ${q.symptom.label}`,
         q.vehicle && `Vehicle: ${q.vehicle}`,
+        q.address && `Address: ${q.address}`,
         `Town: ${q.town || '(type your town here)'}`,
         q.parked && `Parked: ${q.parked}`,
         q.problem && `Notes: ${q.problem}`,
