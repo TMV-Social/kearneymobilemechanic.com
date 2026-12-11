@@ -177,6 +177,45 @@ const reviews = business.reviews.filter(
       </div>
     </section>
 
+    <section class="who" id="about">
+      <div class="container who__inner">
+        <div class="who__plates">
+          <figure class="plate">
+            <Image
+              src={portrait}
+              alt="Isaiah Kendall in work coveralls, standing in a field at sunset"
+              widths={[240, 480, 739]}
+              sizes="(min-width: 40rem) 320px, 60vw"
+              style="object-position: 50% 60%"
+            />
+          </figure>
+        </div>
+        <div class="who__text">
+          <h2>Who shows up</h2>
+          <p class="lead">
+            Me, Isaiah Kendall, in the white Chevy from the badge and the top of
+            the page. You deal with me from the first text to the last bolt.
+          </p>
+          {reviews.length > 0 ? (
+            reviews.map((review) => (
+              <figure class="review">
+                <blockquote>
+                  <p>{review.quote}</p>
+                </blockquote>
+                <figcaption>{`${review.name}, ${review.town}`}</figcaption>
+              </figure>
+            ))
+          ) : (
+            <p>
+              I’m just getting started, so there are no reviews here yet. Try me
+              once and tell me how I did.
+            </p>
+          )}
+          <p>The cross on the badge is there on purpose.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="quote grained" id="quote" aria-labelledby="quote-title">
       <div class="container">
         <div class="quote__head">
@@ -384,45 +423,6 @@ const reviews = business.reviews.filter(
               </p>
             </div>
           </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="who" id="about">
-      <div class="container who__inner">
-        <div class="who__plates">
-          <figure class="plate">
-            <Image
-              src={portrait}
-              alt="Isaiah Kendall in work coveralls, standing in a field at sunset"
-              widths={[240, 480, 739]}
-              sizes="(min-width: 40rem) 320px, 60vw"
-              style="object-position: 50% 60%"
-            />
-          </figure>
-        </div>
-        <div class="who__text">
-          <h2>Who shows up</h2>
-          <p class="lead">
-            Me, Isaiah Kendall, in the white Chevy from the badge and the top of
-            the page. You deal with me from the first text to the last bolt.
-          </p>
-          {reviews.length > 0 ? (
-            reviews.map((review) => (
-              <figure class="review">
-                <blockquote>
-                  <p>{review.quote}</p>
-                </blockquote>
-                <figcaption>{`${review.name}, ${review.town}`}</figcaption>
-              </figure>
-            ))
-          ) : (
-            <p>
-              I’m just getting started, so there are no reviews here yet. Try me
-              once and tell me how I did.
-            </p>
-          )}
-          <p>The cross on the badge is there on purpose.</p>
         </div>
       </div>
     </section>

@@ -696,7 +696,7 @@ select.input {
 
 /* Who shows up */
 .who {
-  padding-block: var(--section-gap) var(--section-gap-s);
+  padding-block: 0 var(--section-gap);
 }
 .who__inner {
   display: grid;
