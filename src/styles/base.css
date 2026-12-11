@@ -22,7 +22,7 @@ body {
   caret-color: var(--color-accent);
 }
 ::selection {
-  background: color-mix(in oklab, var(--color-gold) 40%, transparent);
+  background: color-mix(in oklab, var(--color-accent) 30%, transparent);
 }
 :focus-visible {
   outline: 2px solid var(--color-focus);
@@ -139,7 +139,24 @@ td.num {
     scroll-behavior: auto !important;
   }
 }
-/* photographs: warm high=-12 */
+/* photographs: duotone ink paper con=20 */
+[data-slot]:has(> img) {
+  isolation: isolate;
+  background: var(--color-paper);
+  outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  outline-offset: -1px;
+}
 [data-slot] > img {
-  filter: sepia(0.28) saturate(0.94) brightness(0.96);
+  z-index: 0;
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: multiply;
+}
+[data-slot]:has(> img)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-ink);
+  mix-blend-mode: lighten;
+  pointer-events: none;
 }

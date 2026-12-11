@@ -19,9 +19,9 @@
     "qr": "node scripts/make-qr.mjs"
   },
   "dependencies": {
-    "@fontsource/archivo": "^5.3.1",
     "@fontsource/archivo-narrow": "^5.3.1",
-    "@fontsource/yeseva-one": "^5.3.1",
+    "@fontsource/bevan": "^5.3.1",
+    "@fontsource/six-caps": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "tailwindcss": "^4.3.5"
@@ -30,6 +30,7 @@
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/typography": "^0.5.20",
+    "@types/qrcode": "^1.5.6",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "husky": "^9.1.7",

@@ -16,26 +16,24 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --color-error: oklch(52% 0.19 27);
   --color-success: oklch(50% 0.12 150);
-  --color-paper: oklch(94% 0.03 80);
-  --color-paper-2: oklch(97% 0.02 85);
-  --color-paper-3: oklch(89% 0.05 80);
-  --color-ink: oklch(27% 0.05 50);
-  --color-ink-2: oklch(36% 0.05 50);
-  --color-muted: oklch(48% 0.06 55);
-  --color-rule: oklch(84% 0.06 78);
-  --color-accent: oklch(54% 0.2 24);
-  --color-accent-ink: oklch(97% 0.02 85);
-  --color-focus: oklch(54% 0.2 24);
-  --color-gold: oklch(74% 0.14 75);
-  --color-gold-2: oklch(84% 0.11 80);
-  --color-slot: var(--color-gold);
-  --font-display: 'Yeseva One', ui-serif, Georgia, serif;
-  --font-body: 'Archivo', ui-sans-serif, sans-serif;
-  --font-outlier: 'Archivo Narrow', ui-sans-serif, sans-serif;
+  --color-paper: oklch(92% 0.028 88);
+  --color-paper-2: oklch(88.5% 0.032 88);
+  --color-paper-3: oklch(85% 0.036 86);
+  --color-ink: oklch(18% 0.01 50);
+  --color-ink-2: oklch(30% 0.012 50);
+  --color-muted: oklch(43% 0.02 62);
+  --color-rule: oklch(75% 0.028 82);
+  --color-accent: oklch(53% 0.19 33);
+  --color-accent-ink: oklch(95.5% 0.018 88);
+  --color-focus: oklch(53% 0.19 33);
+  --font-display: 'Six Caps', 'Impact', sans-serif;
+  --font-display-2: 'Bevan', Georgia, serif;
+  --font-body: 'Archivo Narrow', 'Arial Narrow', ui-sans-serif, sans-serif;
+  --font-outlier: var(--font-body);
   --radius-card: 0;
-  --radius-pill: 999px;
-  --shadow-card: 10px 10px 0 var(--color-paper-3);
-  --tracking-display: -0.005em;
+  --radius-pill: 0;
+  --shadow-card: none;
+  --tracking-display: 0.02em;
 }
 :root {
   color-scheme: light;
@@ -67,8 +65,10 @@
   --z-toast: 500;
   --z-tooltip: 600;
   --rule-hair: 1px;
-  --rule-bar: 2px;
+  --rule-bar: 5px;
+  --rule-frame: 3px;
   --display-weight: 400;
+  --grain: 0.08;
 }
 @media (max-width: 60rem) {
   :root {

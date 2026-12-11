@@ -1,7 +1,8 @@
 ---
-import '@fontsource/yeseva-one/400.css';
-import '@fontsource/archivo/400.css';
-import '@fontsource/archivo/500.css';
+import '@fontsource/six-caps/400.css';
+import '@fontsource/bevan/400.css';
+import '@fontsource/archivo-narrow/400.css';
+import '@fontsource/archivo-narrow/500.css';
 import '@fontsource/archivo-narrow/600.css';
 import '../styles/site.css';
 import logo from '../../images/logo.png';
@@ -29,7 +30,10 @@ const jsonLd = {
   ...(canonical && { url: canonical }),
   ...(shareImage && { image: shareImage, logo: shareImage }),
   areaServed: [
-    { '@type': 'City', name: `${business.area.base}, ${business.area.region}` },
+    ...business.towns.map((town) => ({
+      '@type': 'City',
+      name: `${town.name}, ${business.area.region}`,
+    })),
     {
       '@type': 'GeoCircle',
       geoMidpoint: {
@@ -50,7 +54,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f4ead9" />
+    <meta name="theme-color" content="#ebe3d0" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {canonical && <link rel="canonical" href={canonical} />}

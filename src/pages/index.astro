@@ -1,7 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { business, smsHref, telHref } from '../data/business';
+import {
+  business,
+  defaultTextBody,
+  smsHref,
+  telHref,
+  travelCharge,
+} from '../data/business';
 
 import logo from '../../images/logo.png';
 import portrait from '../../images/kendall.jpg';
@@ -12,39 +18,44 @@ import intakeOn from '../../images/engine2.jpg';
 import carAndTruck from '../../images/car-and-truck.jpg';
 
 const year = new Date().getFullYear();
+const outOfTown = business.towns.filter((town) => town.miles > 0);
+const columns = 4;
+const perColumn = Math.ceil(outOfTown.length / columns);
+const townColumns = Array.from({ length: columns }, (_, i) =>
+  outOfTown.slice(i * perColumn, (i + 1) * perColumn)
+);
+const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
 ---
 
 <Layout
-  title={`${business.name} | Mobile mechanic in ${business.area.base}, NE`}
-  description={`Isaiah Kendall fixes cars and trucks where they sit, within ${business.area.radiusMiles} miles of ${business.area.base}, Nebraska. Call or text ${business.phone.display}.`}
+  title={`${business.name} | Traveling mechanic in ${business.area.base}, NE`}
+  description={`Traveling mechanic Isaiah Kendall fixes cars and trucks where they sit, within ${business.area.radiusMiles} miles of ${business.area.base}, Nebraska. Oil changes, brakes, plugs and batteries. Call or text ${business.phone.display}.`}
 >
   <a class="skip" href="#main">
     Skip to content
   </a>
 
-  <header class="nav">
-    <div class="container nav__inner">
+  <header class="mast">
+    <div class="container mast__inner">
+      <p class="mast__place">
+        Traveling mechanic, {business.area.base}, Nebraska
+      </p>
       <a
-        class="nav__brand"
+        class="mast__brand"
         href="#top"
         aria-label={`${business.name}, back to top`}
       >
         <Image
           src={logo}
           alt=""
-          widths={[48, 96]}
-          sizes="48px"
-          class="nav__mark"
+          widths={[56, 112]}
+          sizes="56px"
+          class="mast__mark"
         />
-        <span class="nav__name">{business.name}</span>
+        <span class="mast__name">{business.name}</span>
       </a>
-      <nav class="nav__links" aria-label="Sections">
-        <a href="#jobs">Jobs</a>
-        <a href="#work">Work</a>
-        <a href="#payment">Payment</a>
-      </nav>
-      <a class="nav__call" href={telHref}>
-        Call Isaiah
+      <a class="mast__call" href={telHref}>
+        Call {business.phone.display}
       </a>
     </div>
   </header>
@@ -52,131 +63,284 @@ const year = new Date().getFullYear();
   <main id="main">
     <section class="hero" id="top">
       <div class="container hero__inner">
-        <div class="hero__text">
-          <h1>Your driveway is the shop.</h1>
+        <div class="hero__bill">
+          <h1 class="bill">
+            <span class="fit" style="--fit: 31.23">
+              Your driveway
+            </span>
+            <span class="fit" style="--fit: 40.91">
+              is the shop
+            </span>
+          </h1>
+          <p class="fit fit--accent" style="--fit: 23.37">
+            Traveling mechanic
+          </p>
           <p class="lead">
-            {`I’m Isaiah Kendall. Mobile repair within ${business.area.radiusMiles} miles of ${business.area.base}.`}
+            I’m Isaiah Kendall. I come to you within {business.area.radiusMiles}{' '}
+            miles of {business.area.base}.
           </p>
           <div class="actions">
-            <a class="btn" href={telHref}>
-              Call {business.phone.display}
+            <a class="btn" href="#quote">
+              Text me your job
             </a>
-            <a class="btn btn--secondary" href={smsHref}>
-              Send a text
+            <a class="btn btn--frame" href={telHref}>
+              Call instead
             </a>
           </div>
         </div>
-        <div class="hero__photos">
-          <figure class="photo photo--tall">
+
+        <div class="prices frame" id="jobs">
+          <figure
+            class="plate prices__plate"
+            data-slot="hero"
+            data-alt="Isaiah working under an open hood"
+          >
             <Image
-              src={portrait}
-              alt="Isaiah Kendall in brown work coveralls, standing in a field at sunset"
-              widths={[portrait.width]}
-              sizes="(min-width: 60rem) 300px, 50vw"
+              src={underHood}
+              alt="Isaiah leaning under the open hood of a white Chevy pickup"
+              widths={[underHood.width]}
+              sizes="400px"
               loading="eager"
               fetchpriority="high"
+              style="object-position: 50% 42%"
             />
           </figure>
-          <figure class="photo photo--tall">
+          <h2 class="prices__title">Prices</h2>
+          <dl class="prices__list">
+            {business.jobs.map((job) => (
+              <div>
+                <dt>{job.title}</dt>
+                <dd>
+                  <span class="prices__figure">{job.price}</span>
+                  <span class="prices__note">{job.priceNote}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p class="prices__foot">
+            Labor ${business.laborRate} an hour. No travel charge in{' '}
+            {business.area.base}.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote grained" id="quote" aria-labelledby="quote-title">
+      <div class="container">
+        <div class="quote__head">
+          <h2 id="quote-title">Tell me what’s wrong</h2>
+          <p class="lead">
+            Fill this in and it turns into a text to me with everything I need.
+            Rather just talk? <a href={smsHref}>Send a plain text</a> or
+            <a href={telHref}>call</a>.
+          </p>
+        </div>
+
+        <div class="quote__grid">
+          <form class="quote__form" data-quote novalidate>
+            <fieldset class="choice">
+              <legend>The job</legend>
+              <div class="choice__options">
+                {business.jobs.map((job, i) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="job"
+                      value={job.id}
+                      checked={i === 0}
+                    />
+                    <span>{job.title}</span>
+                  </label>
+                ))}
+                <label>
+                  <input type="radio" name="job" value="other" />
+                  <span>Something else</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="vehicle">Year, make and model</label>
+              <input
+                class="input"
+                id="vehicle"
+                name="vehicle"
+                type="text"
+                autocomplete="off"
+                placeholder="2012 Chevy Silverado"
+              />
+            </div>
+
+            <div class="field">
+              <label for="town">Your town</label>
+              <select class="input" id="town" name="town">
+                {business.towns.map((town) => (
+                  <option value={town.name} data-miles={town.miles}>
+                    {town.miles === 0
+                      ? `${town.name}, no travel charge`
+                      : `${town.name}, ${town.miles} miles`}
+                  </option>
+                ))}
+                <option value="">Somewhere else</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="problem">What’s it doing?</label>
+              <textarea
+                class="input"
+                id="problem"
+                name="problem"
+                rows="3"
+                placeholder="Grinding when I brake"
+              ></textarea>
+            </div>
+
+            <fieldset class="choice choice--small">
+              <legend>When</legend>
+              <div class="choice__options">
+                {whenOptions.map((when, i) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="when"
+                      value={when}
+                      checked={i === 0}
+                    />
+                    <span>{when}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="preview" aria-labelledby="preview-title">
+            <h3 id="preview-title" class="preview__title">
+              Your text to Isaiah
+            </h3>
+            <p class="preview__message" data-message aria-live="polite">
+              {defaultTextBody}
+            </p>
+
+            <dl class="estimate" data-estimate>
+              <div>
+                <dt>Labor</dt>
+                <dd data-labor>$50 labor, oil and filter extra</dd>
+              </div>
+              <div>
+                <dt>Travel</dt>
+                <dd data-travel>None in {business.area.base}</dd>
+              </div>
+              <div class="estimate__total">
+                <dt>Rough total</dt>
+                <dd data-total>About $50</dd>
+              </div>
+            </dl>
+            <p class="estimate__note">
+              From my posted prices. I’ll confirm the real price when I text
+              back.
+            </p>
+
+            <div class="actions">
+              <a class="btn" href={smsHref} data-send>
+                Send this text
+              </a>
+              <button class="btn btn--frame js-only" type="button" data-copy>
+                Copy it
+              </button>
+            </div>
+            <p class="preview__status" data-status aria-live="polite"></p>
+
+            <div class="qr js-only" data-qr-wrap>
+              <div class="qr__code" data-qr aria-hidden="true"></div>
+              <p>
+                On a computer? Scan this with your phone and the text opens
+                ready to send.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="who" id="about">
+      <div class="container who__inner">
+        <div class="who__plates">
+          <figure
+            class="plate frame--photo"
+            data-slot="portrait"
+            data-alt="Isaiah standing in his work clothes, full length"
+          >
+            <Image
+              src={portrait}
+              alt="Isaiah Kendall in work coveralls, standing in a field at sunset"
+              widths={[portrait.width]}
+              sizes="(min-width: 60rem) 300px, 50vw"
+            />
+          </figure>
+          <figure
+            class="plate frame--photo"
+            data-slot="under-hood"
+            data-alt="Isaiah working under an open hood"
+          >
             <Image
               src={underHood}
               alt="Isaiah leaning under the open hood of a white Chevy pickup"
               widths={[underHood.width]}
               sizes="(min-width: 60rem) 300px, 50vw"
-              loading="eager"
             />
           </figure>
         </div>
-      </div>
-    </section>
-
-    <section class="jobs" id="jobs">
-      <div class="container jobs__inner">
-        <div class="head">
-          <h2>Jobs I’ll drive out for</h2>
-          <p class="lead">Questions about a specific job? Text me and ask.</p>
+        <div class="who__text">
+          <h2>Who shows up</h2>
+          <p class="lead">
+            Me, Isaiah Kendall. You deal with me from the first text to the last
+            bolt.
+          </p>
+          <p>The cross on the badge is there on purpose.</p>
         </div>
-        <ul class="jobs__list">
-          {business.jobs.map((job) => (
-            <li>
-              <h3>{job.title}</h3>
-              <p>{job.line}</p>
-              <p class="jobs__price">{job.price}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 
-    <section class="work" id="work">
+    <section class="area" id="payment">
       <div class="container">
-        <div class="head">
-          <h2>Under the hood lately</h2>
-          <p class="lead">Real jobs, straight off my phone.</p>
+        <div class="area__head">
+          <h2>Where I’ll drive</h2>
+          <div class="fitbox">
+            <p class="fit fit--accent" style="--fit: 17.4">
+              {business.area.base}: no travel charge
+            </p>
+          </div>
+          <p class="lead">
+            Outside {business.area.base} it’s 50¢ a mile, there and back. Miles
+            are by road from {business.area.base}.
+          </p>
         </div>
-        <div class="bento">
-          <figure class="photo bento__truck">
-            <Image
-              src={truck}
-              alt="White Chevy Silverado with a black brush guard, parked on fall leaves"
-              widths={[truck.width]}
-              sizes="(min-width: 60rem) 736px, 100vw"
-            />
-            <figcaption>The white Chevy on the badge</figcaption>
-          </figure>
-          <figure class="photo bento__off">
-            <Image
-              src={intakeOff}
-              alt="An engine bay with the intake manifold removed and tools laid on the fender"
-              widths={[intakeOff.width]}
-              sizes="(min-width: 60rem) 528px, 100vw"
-              style="object-position: 50% 45%"
-            />
-            <figcaption>Intake off, top end open</figcaption>
-          </figure>
-          <figure class="photo bento__pair">
-            <Image
-              src={carAndTruck}
-              alt="A sedan and a white pickup, both with push bars, parked side by side on dirt"
-              widths={[carAndTruck.width]}
-              sizes="(min-width: 60rem) 416px, 50vw"
-            />
-          </figure>
-          <figure class="photo bento__on">
-            <Image
-              src={intakeOn}
-              alt="The same engine with its intake manifold bolted back on"
-              widths={[intakeOn.width]}
-              sizes="(min-width: 60rem) 304px, 50vw"
-              style="object-position: 50% 40%"
-            />
-            <figcaption>Intake back together</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
 
-    <section class="details" id="payment">
-      <div class="container details__inner">
-        <div class="head">
-          <h2>Before I head your way</h2>
-          <p class="lead">Not sure you’re in range? Text me your town.</p>
+        <div class="towns">
+          {townColumns.map((towns) => (
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Town</th>
+                  <th scope="col">Miles</th>
+                  <th scope="col">Travel</th>
+                </tr>
+              </thead>
+              <tbody>
+                {towns.map((town) => (
+                  <tr>
+                    <th scope="row">{town.name}</th>
+                    <td class="num">{town.miles}</td>
+                    <td class="num">${travelCharge(town.miles)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
         </div>
-        <dl class="ledger">
-          <div>
-            <dt>How far I go</dt>
-            <dd>
-              {business.area.radiusMiles} miles from {business.area.base}
-            </dd>
-          </div>
-          <div>
-            <dt>Travel</dt>
-            <dd>{business.travel}</dd>
-          </div>
-          <div>
-            <dt>Labor</dt>
-            <dd>{business.laborRate}</dd>
-          </div>
+
+        <dl class="particulars">
           <div>
             <dt>Ways to pay</dt>
             <dd>{business.payments.join(', ')}</dd>
@@ -189,61 +353,247 @@ const year = new Date().getFullYear();
       </div>
     </section>
 
-    <section class="about">
-      <div class="container about__inner">
-        <Image
-          src={logo}
-          alt="The Kendall's Mobile Auto Repair badge: a white Chevy inside a gear, a cross on top, two crossed wrenches below"
-          widths={[440, logo.width]}
-          sizes="(min-width: 60rem) 440px, 70vw"
-          class="about__badge"
-        />
-        <div class="about__text">
-          <h2>You’ll be talking to me</h2>
-          <p class="lead">
-            When you call or text, you get Isaiah, the same guy who shows up and
-            turns the wrench.
-          </p>
-          <p>The cross on the badge is there on purpose.</p>
+    <section class="work" id="work">
+      <div class="container">
+        <h2>From the last few jobs</h2>
+        <div class="work__grid">
+          <figure class="work__item work__item--wide">
+            <div
+              class="plate frame--photo"
+              data-slot="truck"
+              data-alt="The white Chevy, side-on in daylight"
+            >
+              <Image
+                src={truck}
+                alt="White Chevy Silverado with a black brush guard, parked on fall leaves"
+                widths={[truck.width]}
+                sizes="(min-width: 60rem) 864px, 100vw"
+              />
+            </div>
+            <figcaption>The white Chevy on the badge</figcaption>
+          </figure>
+          <figure class="work__item">
+            <div
+              class="plate frame--photo"
+              data-slot="intake-off"
+              data-alt="An engine with the intake manifold off"
+            >
+              <Image
+                src={intakeOff}
+                alt="An engine bay with the intake manifold removed and tools laid on the fender"
+                widths={[intakeOff.width]}
+                sizes="(min-width: 60rem) 416px, 100vw"
+              />
+            </div>
+            <figcaption>Intake off, top end open</figcaption>
+          </figure>
+          <figure class="work__item">
+            <div
+              class="plate frame--photo"
+              data-slot="intake-on"
+              data-alt="The same engine with the intake back on"
+            >
+              <Image
+                src={intakeOn}
+                alt="The same engine with its intake manifold bolted back on"
+                widths={[intakeOn.width]}
+                sizes="(min-width: 60rem) 416px, 100vw"
+              />
+            </div>
+            <figcaption>Intake back together</figcaption>
+          </figure>
+          <figure class="work__item work__item--wide">
+            <div
+              class="plate frame--photo"
+              data-slot="pair"
+              data-alt="Two vehicles side by side"
+            >
+              <Image
+                src={carAndTruck}
+                alt="A sedan and a white pickup, both with push bars, parked side by side on dirt"
+                widths={[carAndTruck.width]}
+                sizes="(min-width: 60rem) 864px, 100vw"
+              />
+            </div>
+            <figcaption>Two push-bar rigs, parked up</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <section class="close" id="contact">
       <div class="container close__inner">
-        <h2>Text me what it’s doing</h2>
-        <div class="close__side">
-          <p class="lead">
-            The year, make and model, and what you’re hearing or seeing.
-          </p>
-          <div class="actions">
-            <a class="btn btn--secondary" href={smsHref}>
-              Start a text
-            </a>
-            <a class="btn btn--secondary" href={telHref}>
-              Call instead
-            </a>
-          </div>
+        <h2>Text or call</h2>
+        <div class="fitbox">
+          <a class="fit close__number" href={telHref} style="--fit: 33.22">
+            {business.phone.display}
+          </a>
         </div>
-        <a class="close__number" href={telHref}>
-          {business.phone.display}
-        </a>
+        <div class="actions">
+          <a class="btn" href="#quote">
+            Text me your job
+          </a>
+          <a class="btn btn--frame" href={smsHref}>
+            Plain text
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="footer__mark">{business.name}</p>
-      <nav class="footer__links" aria-label="Footer">
-        <a href="#jobs">Jobs</a>
-        <a href="#work">Work</a>
-        <a href="#payment">Payment</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <p class="footer__legal">
-        © {year} {business.name}
-      </p>
+      <Image
+        src={logo}
+        alt="The Kendall's Mobile Auto Repair badge: a white Chevy inside a gear, a cross on top, two crossed wrenches below"
+        widths={[200, 400]}
+        sizes="200px"
+        class="footer__badge"
+      />
+      <div class="footer__letter">
+        <p class="footer__sign">
+          Thanks for looking.
+          <br />
+          Isaiah Kendall
+        </p>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#jobs">Prices</a>
+          <a href="#quote">Text me your job</a>
+          <a href="#payment">Where I’ll drive</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <p class="footer__legal">
+          {`© ${year} ${business.name}, ${business.area.base}, Nebraska`}
+        </p>
+      </div>
     </div>
   </footer>
+
+  <nav class="dock" aria-label="Quick contact">
+    <a class="dock__call" href={telHref}>
+      Call
+    </a>
+    <a class="dock__text" href="#quote">
+      Text me your job
+    </a>
+  </nav>
+
+  <script>
+    import QRCode from 'qrcode';
+    import { business, smsHrefFor, travelCharge } from '../data/business';
+
+    document.documentElement.classList.add('js');
+
+    // The text builder.
+    const form = document.querySelector<HTMLFormElement>('[data-quote]');
+    const message = document.querySelector<HTMLElement>('[data-message]');
+    const send = document.querySelector<HTMLAnchorElement>('[data-send]');
+    const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+    const status = document.querySelector<HTMLElement>('[data-status]');
+    const qr = document.querySelector<HTMLElement>('[data-qr]');
+    const laborOut = document.querySelector<HTMLElement>('[data-labor]');
+    const travelOut = document.querySelector<HTMLElement>('[data-travel]');
+    const totalOut = document.querySelector<HTMLElement>('[data-total]');
+    const wide = window.matchMedia('(min-width: 60rem)');
+
+    const read = () => {
+      if (!form) return null;
+      const data = new FormData(form);
+      const jobId = String(data.get('job') ?? '');
+      const job = business.jobs.find((j) => j.id === jobId);
+      const townSelect = form.elements.namedItem('town') as HTMLSelectElement;
+      const option = townSelect.selectedOptions[0];
+      const town = String(data.get('town') ?? '');
+      const miles = town ? Number(option?.dataset.miles ?? 0) : null;
+      return {
+        job,
+        jobTitle: job ? job.title : 'Something else',
+        vehicle: String(data.get('vehicle') ?? '').trim(),
+        town,
+        miles,
+        problem: String(data.get('problem') ?? '').trim(),
+        when: String(data.get('when') ?? ''),
+      };
+    };
+
+    const compose = (q: NonNullable<ReturnType<typeof read>>) =>
+      [
+        'Hi Isaiah, I found your website.',
+        `Job: ${q.jobTitle}`,
+        q.vehicle && `Vehicle: ${q.vehicle}`,
+        `Town: ${q.town || '(type your town here)'}`,
+        q.problem && `What it’s doing: ${q.problem}`,
+        q.when && `When: ${q.when}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+    const estimate = (q: NonNullable<ReturnType<typeof read>>) => {
+      const travel = q.miles === null ? null : travelCharge(q.miles);
+      const labor = q.job ? q.job.labor : null;
+      const laborText = !q.job
+        ? 'I’ll quote it'
+        : labor === null
+          ? `$${business.laborRate} an hour`
+          : `${q.job.price} ${q.job.priceNote}`;
+      const travelText =
+        travel === null
+          ? 'I’ll quote it'
+          : travel === 0
+            ? `None in ${business.area.base}`
+            : `$${travel} round trip`;
+      let totalText = 'I’ll text you a price';
+      if (labor !== null && travel !== null)
+        totalText = `About $${labor + travel}`;
+      else if (labor === null && q.job && travel !== null)
+        totalText =
+          travel === 0
+            ? `$${business.laborRate} an hour`
+            : `$${business.laborRate} an hour plus $${travel}`;
+      return { laborText, travelText, totalText };
+    };
+
+    let qrFrame = 0;
+    const update = () => {
+      const q = read();
+      if (!q || !message || !send) return;
+      const body = compose(q);
+      message.textContent = body;
+      send.href = smsHrefFor(body);
+      const e = estimate(q);
+      if (laborOut) laborOut.textContent = e.laborText;
+      if (travelOut) travelOut.textContent = e.travelText;
+      if (totalOut) totalOut.textContent = e.totalText;
+      if (status) status.textContent = '';
+      if (qr && wide.matches) {
+        cancelAnimationFrame(qrFrame);
+        qrFrame = requestAnimationFrame(() => {
+          QRCode.toString(`SMSTO:${business.phone.e164}:${body}`, {
+            type: 'svg',
+            margin: 0,
+            errorCorrectionLevel: 'L',
+          }).then((svg) => {
+            qr.innerHTML = svg;
+          });
+        });
+      }
+    };
+
+    form?.addEventListener('input', update);
+    form?.addEventListener('change', update);
+    wide.addEventListener('change', update);
+    update();
+
+    copy?.addEventListener('click', async () => {
+      const q = read();
+      if (!q || !status) return;
+      try {
+        await navigator.clipboard.writeText(compose(q));
+        status.textContent = `Copied. Paste it into a text to ${business.phone.display}.`;
+      } catch {
+        status.textContent = `Copy didn’t work here. Text ${business.phone.display} instead.`;
+      }
+    });
+  </script>
 </Layout>

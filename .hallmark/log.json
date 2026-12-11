@@ -1,5 +1,33 @@
 [
  {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Marquee Hero",
+  "theme": "broadside",
+  "axes": "light/display-condensed/warm",
+  "hero": "Index",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "photographs, the user own 6, duotone",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "marquee/index/masthead/letter/form-band/towns-table",
+  "sections": [
+   "hero-bill-prices",
+   "form-band-builder",
+   "split-plates",
+   "towns-table-particulars",
+   "work-plates",
+   "ink-band-number",
+   "footer-letter"
+  ],
+  "signature": "the text builder that turns job, vehicle and town into a ready-to-send text with a live estimate and a scan-to-phone code",
+  "waived": [],
+  "prompt": "Kendall mobile mechanic, Kearney",
+  "date": "2026-12-11"
+ },
+ {
   "shape": "Bento Grid",
   "theme": "solstice",
   "axes": "light/high-contrast-serif/warm",
