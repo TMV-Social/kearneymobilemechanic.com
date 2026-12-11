@@ -94,8 +94,8 @@ export const business = {
   parkedOptions: ['At home', 'At work', 'Somewhere else'],
   whenOptions: ['As soon as I can', 'This week', 'I’m flexible'],
   // Real customer reviews go here. A review marked `placeholder: true` is a
-  // made-up stand-in for the layout: it only renders on the dev server and is
-  // left out of every production build, so it can never go live by accident.
+  // made-up stand-in for the layout and is never rendered, so it can't go live
+  // by accident.
   reviews: [
     {
       quote:

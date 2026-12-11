@@ -31,10 +31,8 @@ const firstWhen = suggestWhen(
   business.parkedOptions[0]
 );
 const firstSymptom = business.symptoms[0];
-// Placeholder reviews show on the dev server only, never in a production build.
-const reviews = business.reviews.filter(
-  (r) => import.meta.env.DEV || !r.placeholder
-);
+// Placeholder reviews are layout stand-ins and never render.
+const reviews = business.reviews.filter((r) => !r.placeholder);
 ---
 
 <Layout
