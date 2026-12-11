@@ -28,9 +28,18 @@ const jsonLd = {
   paymentAccepted: business.payments.join(', '),
   ...(canonical && { url: canonical }),
   ...(shareImage && { image: shareImage, logo: shareImage }),
-  ...(business.towns.length > 0 && {
-    areaServed: business.towns.map((town) => ({ '@type': 'City', name: town })),
-  }),
+  areaServed: [
+    { '@type': 'City', name: `${business.area.base}, ${business.area.region}` },
+    {
+      '@type': 'GeoCircle',
+      geoMidpoint: {
+        '@type': 'GeoCoordinates',
+        latitude: business.area.lat,
+        longitude: business.area.lng,
+      },
+      geoRadius: Math.round(business.area.radiusMiles * 1609.344),
+    },
+  ],
 };
 ---
 

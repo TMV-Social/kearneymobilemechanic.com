@@ -15,8 +15,8 @@ const year = new Date().getFullYear();
 ---
 
 <Layout
-  title={`${business.name} | Call or text ${business.phone.display}`}
-  description="Isaiah Kendall fixes cars and trucks where they sit. Call or text to get on the schedule."
+  title={`${business.name} | Mobile mechanic in ${business.area.base}, NE`}
+  description={`Isaiah Kendall fixes cars and trucks where they sit, within ${business.area.radiusMiles} miles of ${business.area.base}, Nebraska. Call or text ${business.phone.display}.`}
 >
   <a class="skip" href="#main">
     Skip to content
@@ -55,7 +55,7 @@ const year = new Date().getFullYear();
         <div class="hero__text">
           <h1>Your driveway is the shop.</h1>
           <p class="lead">
-            I’m Isaiah Kendall. I fix cars and trucks where they sit.
+            {`I’m Isaiah Kendall. Mobile repair within ${business.area.radiusMiles} miles of ${business.area.base}.`}
           </p>
           <div class="actions">
             <a class="btn" href={telHref}>
@@ -94,13 +94,14 @@ const year = new Date().getFullYear();
       <div class="container jobs__inner">
         <div class="head">
           <h2>Jobs I’ll drive out for</h2>
-          <p class="lead">Don’t see yours? Text me and ask.</p>
+          <p class="lead">Questions about a specific job? Text me and ask.</p>
         </div>
         <ul class="jobs__list">
           {business.jobs.map((job) => (
             <li>
               <h3>{job.title}</h3>
               <p>{job.line}</p>
+              <p class="jobs__price">{job.price}</p>
             </li>
           ))}
         </ul>
@@ -163,16 +164,18 @@ const year = new Date().getFullYear();
         </div>
         <dl class="ledger">
           <div>
-            <dt>Towns I cover</dt>
+            <dt>How far I go</dt>
             <dd>
-              {business.towns.length > 0 ? (
-                business.towns.join(', ')
-              ) : (
-                <span class="fill" data-fill="towns">
-                  Towns to be announced
-                </span>
-              )}
+              {business.area.radiusMiles} miles from {business.area.base}
             </dd>
+          </div>
+          <div>
+            <dt>Travel</dt>
+            <dd>{business.travel}</dd>
+          </div>
+          <div>
+            <dt>Labor</dt>
+            <dd>{business.laborRate}</dd>
           </div>
           <div>
             <dt>Ways to pay</dt>
