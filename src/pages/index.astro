@@ -25,6 +25,10 @@ const townColumns = Array.from({ length: columns }, (_, i) =>
 );
 const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
 const firstSymptom = business.symptoms[0];
+// Placeholder reviews show on the dev server only, never in a production build.
+const reviews = business.reviews.filter(
+  (r) => import.meta.env.DEV || !r.placeholder
+);
 ---
 
 <Layout
@@ -96,7 +100,7 @@ const firstSymptom = business.symptoms[0];
               sizes="(min-width: 60rem) 520px, 100vw"
               loading="eager"
               fetchpriority="high"
-              style="object-position: 60% 55%"
+              style="object-position: 50% 62%"
             />
           </figure>
           <h2 class="prices__title">Prices</h2>
@@ -172,8 +176,9 @@ const firstSymptom = business.symptoms[0];
         <div class="quote__head">
           <h2 id="quote-title">What’s it doing?</h2>
           <p class="lead">
-            Pick what you’ve noticed and this builds a text to me. Rather just
-            talk? <a href={smsHref}>Send a plain text</a> or{' '}
+            Tap what you’ve noticed and fill in your car. I’ll write the text
+            for you, and Send opens it in your messages, ready to go. Rather
+            just talk? <a href={smsHref}>Send a plain text</a> or{' '}
             <a href={telHref}>call</a>.
           </p>
         </div>
@@ -181,7 +186,9 @@ const firstSymptom = business.symptoms[0];
         <div class="quote__grid">
           <form class="quote__form" data-quote novalidate>
             <fieldset class="choice">
-              <legend>What have you noticed?</legend>
+              <legend>
+                <span class="step">1</span>What have you noticed?
+              </legend>
               <div class="choice__options">
                 {business.symptoms.map((symptom, i) => (
                   <label>
@@ -201,7 +208,9 @@ const firstSymptom = business.symptoms[0];
             </fieldset>
 
             <div class="field">
-              <label for="vehicle">Year, make and model</label>
+              <label for="vehicle">
+                <span class="step">2</span>Year, make and model
+              </label>
               <input
                 class="input"
                 id="vehicle"
@@ -214,7 +223,9 @@ const firstSymptom = business.symptoms[0];
 
             <div class="field-row">
               <div class="field">
-                <label for="town">Town</label>
+                <label for="town">
+                  <span class="step">3</span>Town
+                </label>
                 <select class="input" id="town" name="town">
                   {business.towns.map((town) => (
                     <option value={town.name} data-miles={town.miles}>
@@ -245,7 +256,9 @@ const firstSymptom = business.symptoms[0];
             </div>
 
             <div class="field">
-              <label for="problem">Anything else I should know?</label>
+              <label for="problem">
+                <span class="step">4</span>Anything else I should know?
+              </label>
               <textarea
                 class="input"
                 id="problem"
@@ -256,7 +269,9 @@ const firstSymptom = business.symptoms[0];
             </div>
 
             <fieldset class="choice choice--small">
-              <legend>When</legend>
+              <legend>
+                <span class="step">5</span>When
+              </legend>
               <div class="choice__options">
                 {whenOptions.map((when, i) => (
                   <label>
@@ -271,11 +286,14 @@ const firstSymptom = business.symptoms[0];
                 ))}
               </div>
             </fieldset>
+            <a class="btn btn--frame quote__next" href="#preview-title">
+              Check your text and send it
+            </a>
           </form>
 
           <aside class="preview" aria-labelledby="preview-title">
             <h3 id="preview-title" class="preview__title">
-              Your text to Isaiah
+              <span class="step step--ink">6</span>Your text, written for you
             </h3>
             <p class="preview__message" data-message aria-live="polite">
               {defaultTextBody}
@@ -334,7 +352,7 @@ const firstSymptom = business.symptoms[0];
               src={portrait}
               alt="Isaiah Kendall in work coveralls, standing in a field at sunset"
               widths={[portrait.width]}
-              sizes="(min-width: 60rem) 300px, 50vw"
+              sizes="(min-width: 40rem) 320px, 60vw"
               style="object-position: 50% 60%"
             />
           </figure>
@@ -345,10 +363,21 @@ const firstSymptom = business.symptoms[0];
             Me, Isaiah Kendall, in the white Chevy from the badge and the top of
             the page. You deal with me from the first text to the last bolt.
           </p>
-          <p>
-            I’m just getting started, so there are no reviews here yet. Try me
-            once and tell me how I did.
-          </p>
+          {reviews.length > 0 ? (
+            reviews.map((review) => (
+              <figure class="review">
+                <blockquote>
+                  <p>{review.quote}</p>
+                </blockquote>
+                <figcaption>{`${review.name}, ${review.town}`}</figcaption>
+              </figure>
+            ))
+          ) : (
+            <p>
+              I’m just getting started, so there are no reviews here yet. Try me
+              once and tell me how I did.
+            </p>
+          )}
           <p>The cross on the badge is there on purpose.</p>
         </div>
       </div>
@@ -408,8 +437,13 @@ const firstSymptom = business.symptoms[0];
     </section>
 
     <section class="work" id="work">
-      <div class="container">
-        <h2>A recent job, start to finish</h2>
+      <div class="container work__inner">
+        <div class="work__head">
+          <h2>A recent job, start to finish</h2>
+          <p class="lead">
+            An intake manifold, off and back on, right where the car was parked.
+          </p>
+        </div>
         <div class="work__grid">
           <figure class="work__item">
             <div class="plate">
@@ -417,7 +451,7 @@ const firstSymptom = business.symptoms[0];
                 src={intakeOff}
                 alt="An engine bay with the intake manifold removed and tools laid on the fender"
                 widths={[intakeOff.width]}
-                sizes="(min-width: 60rem) 640px, 100vw"
+                sizes="(min-width: 60rem) 400px, 50vw"
               />
             </div>
             <figcaption>Intake off, top end open</figcaption>
@@ -428,7 +462,7 @@ const firstSymptom = business.symptoms[0];
                 src={intakeOn}
                 alt="The same engine with its intake manifold bolted back on"
                 widths={[intakeOn.width]}
-                sizes="(min-width: 60rem) 640px, 100vw"
+                sizes="(min-width: 60rem) 400px, 50vw"
               />
             </div>
             <figcaption>Intake back together</figcaption>

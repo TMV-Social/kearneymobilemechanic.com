@@ -89,6 +89,18 @@ export const business = {
     },
   ],
   parkedOptions: ['At home', 'At work', 'Somewhere else'],
+  // Real customer reviews go here. A review marked `placeholder: true` is a
+  // made-up stand-in for the layout: it only renders on the dev server and is
+  // left out of every production build, so it can never go live by accident.
+  reviews: [
+    {
+      quote:
+        'My brakes were squealing and I couldn’t get to a shop during the week. Isaiah came to my work, showed me the worn pads and had it done before my lunch break was over.',
+      name: 'Sample customer',
+      town: 'Kearney',
+      placeholder: true,
+    },
+  ] as { quote: string; name: string; town: string; placeholder?: boolean }[],
   // DRAFT: Isaiah should approve these answers.
   faq: [
     {
