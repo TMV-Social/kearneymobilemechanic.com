@@ -246,7 +246,11 @@ const reviews = business.reviews.filter(
                 <label for="town">Town</label>
                 <select class="input" id="town" name="town">
                   {business.towns.map((town) => (
-                    <option value={town.name} data-miles={town.miles}>
+                    <option
+                      value={town.name}
+                      data-miles={town.miles}
+                      data-zip={town.zip}
+                    >
                       {town.miles === 0
                         ? `${town.name}, free travel`
                         : `${town.name}, ${town.miles} miles`}
@@ -255,23 +259,37 @@ const reviews = business.reviews.filter(
                   <option value="">Somewhere else</option>
                 </select>
               </div>
-              <fieldset class="choice choice--small">
-                <legend>Where is it parked?</legend>
-                <div class="choice__options">
-                  {business.parkedOptions.map((place, i) => (
-                    <label>
-                      <input
-                        type="radio"
-                        name="parked"
-                        value={place}
-                        checked={i === 0}
-                      />
-                      <span>{place}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+              <div class="field">
+                <label for="zip">ZIP</label>
+                <input
+                  class="input"
+                  id="zip"
+                  name="zip"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="postal-code"
+                  maxlength="5"
+                  placeholder="68845"
+                />
+              </div>
             </div>
+
+            <fieldset class="choice choice--small">
+              <legend>Where is it parked?</legend>
+              <div class="choice__options">
+                {business.parkedOptions.map((place, i) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="parked"
+                      value={place}
+                      checked={i === 0}
+                    />
+                    <span>{place}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
             <div class="field">
               <label for="problem">
@@ -581,6 +599,7 @@ const reviews = business.reviews.filter(
         job,
         vehicle: String(data.get('vehicle') ?? '').trim(),
         address: String(data.get('address') ?? '').trim(),
+        zip: String(data.get('zip') ?? '').trim(),
         town,
         miles,
         parked: String(data.get('parked') ?? ''),
@@ -590,13 +609,23 @@ const reviews = business.reviews.filter(
     };
     type Quote = NonNullable<ReturnType<typeof read>>;
 
+    // The full address on one line (street, town, NE and ZIP). His phone turns it
+    // into a tappable address on its own.
+    const placeLines = (q: Quote) => {
+      const town = q.town || '(type your town here)';
+      if (!q.address) return [`Town: ${town}${q.zip ? ` ${q.zip}` : ''}`];
+      const full = [q.address, q.town, `NE ${q.zip}`.trim()]
+        .filter(Boolean)
+        .join(', ');
+      return [`Address: ${full}`];
+    };
+
     const compose = (q: Quote) =>
       [
         'Hi Isaiah, I found your website.',
         `What’s going on: ${q.symptom.label}`,
         q.vehicle && `Vehicle: ${q.vehicle}`,
-        q.address && `Address: ${q.address}`,
-        `Town: ${q.town || '(type your town here)'}`,
+        ...placeLines(q),
         q.parked && `Parked: ${q.parked}`,
         q.problem && `Notes: ${q.problem}`,
         q.when && `When: ${q.when}`,
@@ -657,6 +686,20 @@ const reviews = business.reviews.filter(
         });
       }
     };
+
+    // Picking a town fills in its ZIP. Kearney has several, so it is left for the
+    // visitor to type; a ZIP typed by hand stays until the town changes.
+    const zipInput = form?.querySelector<HTMLInputElement>('#zip');
+    const townInput = form?.querySelector<HTMLSelectElement>('#town');
+    const syncZip = () => {
+      if (!zipInput || !townInput) return;
+      const zip = townInput.selectedOptions[0]?.dataset.zip ?? '';
+      zipInput.value = zip;
+      zipInput.placeholder =
+        zip || (townInput.value === 'Kearney' ? '68845 or 68847' : 'ZIP');
+    };
+    townInput?.addEventListener('change', syncZip);
+    syncZip();
 
     form?.addEventListener('input', update);
     form?.addEventListener('change', update);
