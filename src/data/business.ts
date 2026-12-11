@@ -3,6 +3,9 @@
 // details" note and the first conversation.
 
 export const business = {
+  // Flip to true once Isaiah has approved the site. While false, search engines
+  // are asked not to index it, so the draft preview link stays out of Google.
+  launched: false,
   name: "Kendall's Mobile Auto Repair",
   owner: 'Isaiah Kendall',
   phone: {

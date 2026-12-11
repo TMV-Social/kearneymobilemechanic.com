@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "qr": "node scripts/make-qr.mjs"
+    "qr": "node scripts/make-qr.mjs",
+    "deploy": "astro build && wrangler pages deploy dist --project-name kendalls-mobile-auto-repair --branch main"
   },
   "dependencies": {
     "@fontsource/archivo-narrow": "^5.3.1",
@@ -42,7 +43,8 @@
     "stylelint": "^18.2.0",
     "systomic": "^0.5.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.75.0",
+    "wrangler": "^4.173.1"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [

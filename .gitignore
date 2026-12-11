@@ -28,3 +28,6 @@ qr/
 
 # hallmark render screenshots
 .hallmark/shots/
+
+# wrangler local state
+.wrangler/
