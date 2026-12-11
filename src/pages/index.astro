@@ -10,11 +10,12 @@ import {
 } from '../data/business';
 
 import logo from '../../images/logo.png';
-import portrait from '../../images/kendall.jpg';
-import underHood from '../../images/working-on-cars.jpg';
-import truck from '../../images/truck.jpg';
-import intakeOff from '../../images/engine.jpg';
-import intakeOn from '../../images/engine2.jpg';
+// Photos: Isaiah's texted copies upscaled 4x with Real-ESRGAN (originals in images/).
+import portrait from '../../images/hd/kendall.jpg';
+import underHood from '../../images/hd/working-on-cars.jpg';
+import truck from '../../images/hd/truck.jpg';
+import intakeOff from '../../images/hd/engine.jpg';
+import intakeOn from '../../images/hd/engine2.jpg';
 
 const year = new Date().getFullYear();
 const outOfTown = business.towns.filter((town) => town.miles > 0);
@@ -96,11 +97,11 @@ const reviews = business.reviews.filter(
             <Image
               src={truck}
               alt="Isaiah's white Chevy pickup with a black brush guard, the truck that comes to you"
-              widths={[truck.width]}
-              sizes="(min-width: 60rem) 520px, 100vw"
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 60rem) 48vw, 100vw"
               loading="eager"
               fetchpriority="high"
-              style="object-position: 50% 62%"
+              style="object-position: 50% 42%"
             />
           </figure>
           <h2 class="prices__title">Prices</h2>
@@ -159,8 +160,8 @@ const reviews = business.reviews.filter(
             <Image
               src={underHood}
               alt="Isaiah working under the hood of a pickup parked in a gravel lot"
-              widths={[underHood.width]}
-              sizes="(min-width: 60rem) 400px, 100vw"
+              widths={[320, 560, 739]}
+              sizes="(min-width: 60rem) 288px, 90vw"
               style="object-position: 50% 40%"
             />
           </div>
@@ -351,7 +352,7 @@ const reviews = business.reviews.filter(
             <Image
               src={portrait}
               alt="Isaiah Kendall in work coveralls, standing in a field at sunset"
-              widths={[portrait.width]}
+              widths={[240, 480, 739]}
               sizes="(min-width: 40rem) 320px, 60vw"
               style="object-position: 50% 60%"
             />
@@ -450,7 +451,7 @@ const reviews = business.reviews.filter(
               <Image
                 src={intakeOff}
                 alt="An engine bay with the intake manifold removed and tools laid on the fender"
-                widths={[intakeOff.width]}
+                widths={[240, 480, 800]}
                 sizes="(min-width: 60rem) 400px, 50vw"
               />
             </div>
@@ -461,7 +462,7 @@ const reviews = business.reviews.filter(
               <Image
                 src={intakeOn}
                 alt="The same engine with its intake manifold bolted back on"
-                widths={[intakeOn.width]}
+                widths={[240, 480, 800]}
                 sizes="(min-width: 60rem) 400px, 50vw"
               />
             </div>
