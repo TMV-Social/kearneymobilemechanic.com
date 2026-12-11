@@ -1,8 +1,10 @@
 /* Hallmark · shape: Marquee Hero · genre: editorial · theme: Broadside (deal 1/3, seed new-one-man-mobile-mechanic-3f44·c522b1c5·2026-12-11·r0) · redesign: full · job: hire · draw: e78e3a
- * hero: Index (the price list is the hero's visual, beside the fitted bill) · nav: masthead · footer: letter close · imagery: photographs, the user's own 6, duotone ink on buff · signature: the text builder on the vermilion band, which turns a job, a vehicle and a town into a ready-to-send text with a live estimate and a scan-to-phone code · broadside: bill
+ * hero: Index (the price list is the hero's visual, beside the fitted bill) · nav: masthead · footer: letter close · imagery: photographs, the user's own 5, in true colour (the owner's tester found the ink duotone dull; the owner's words beat the theme's photo rule) · signature: the text builder on the vermilion band, which turns a job, a vehicle and a town into a ready-to-send text with a live estimate and a scan-to-phone code · broadside: bill
  * axes: light/display-condensed/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, the bill, the prices and the builder all want the first screen; the builder takes the second screen and the hero button and the dock both point to it */
 /* Hallmark · waive 44c · the hero is an Index posture whose visual is the price frame; Isaiah's plate heads that frame, so its centre sits above the bill's by design · the reviewer asked for his face on the first screen without moving the prices */
+/* Hallmark · user test 2026-12-11 · a tester read "traveling mechanic" as a wanderer, did not know what was wrong with her car, wanted to know how it works and found the bottom number hard to read: hero now says the mechanic comes to you, the builder starts from symptoms, How it works (a real three-step process, so Steps despite the draw) and a question list were added, the number is set in Bevan */
+/* Hallmark · waive 77 · the close is a band of one phone number and two actions on the ink · the tester could not read the fitted number, so it is set in Bevan at a readable width instead of filling the measure */
 /* Hallmark · dismissed 23 · the vermilion is the declared committed surface: the builder band, plus the one fitted vermilion line the theme allows per screen */
 /* Hallmark · reworded "Your driveway is the shop." to "Isaiah Kendall, Traveling mechanic" over "Auto trouble? I come to you", at the owner's request; "Jobs I'll drive out for" to "Prices", "Under the hood lately" to "From the last few jobs", "Before I head your way" to "Where I'll drive", "You'll be talking to me" to "Who shows up", "Text me what it's doing" to "Tell me what's wrong", the four job names moved from h3 headings into the price list · full redesign, the facts under each are kept */
 @import 'tailwindcss' source(none);
@@ -156,13 +158,16 @@ html:not(.js) .js-only {
     inset 0 0 0 3px var(--color-paper),
     inset 0 0 0 4px var(--color-ink);
 }
-[data-slot].plate > img {
+.plate {
+  overflow: hidden;
+  background: var(--color-paper-2);
+}
+.plate > img {
+  position: absolute;
   inset: var(--space-2xs);
   width: calc(100% - 2 * var(--space-2xs));
   height: calc(100% - 2 * var(--space-2xs));
-}
-[data-slot].plate:has(> img)::before {
-  inset: var(--space-2xs);
+  object-fit: cover;
 }
 figcaption {
   margin-top: var(--space-xs);
@@ -247,7 +252,7 @@ figcaption {
 }
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
   gap: var(--space-3xl);
   align-items: center;
 }
@@ -258,7 +263,7 @@ figcaption {
   gap: var(--space-md);
   min-width: 0;
   width: 100%;
-  max-width: 25rem;
+  max-width: 29rem;
 }
 .bill {
   max-width: none;
@@ -456,6 +461,20 @@ select.input {
 .choice--small span {
   font-weight: 500;
 }
+.hint {
+  min-height: 2lh;
+  margin-top: var(--space-sm);
+  padding-left: var(--space-md);
+  border-left: var(--rule-bar) solid var(--color-ink);
+  font: 500 var(--text-lg) / 1.4 var(--font-body);
+  color: var(--color-accent-ink);
+}
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
 
 .preview {
   position: sticky;
@@ -541,6 +560,101 @@ select.input {
   stroke: var(--color-ink);
 }
 
+/* How it works: three real steps beside the job being done */
+.how {
+  padding-block: var(--section-gap-s) var(--section-gap);
+}
+.how__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-3xl);
+  align-items: center;
+}
+.how__steps {
+  display: grid;
+  gap: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-ink);
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: var(--space-lg);
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: var(--space-lg);
+  row-gap: var(--space-2xs);
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 0.9;
+  color: var(--color-accent);
+}
+.steps p {
+  font-size: var(--text-lead);
+  line-height: 1.4;
+  color: var(--color-ink-2);
+}
+.how__promise {
+  font-family: var(--font-display-2);
+  font-size: var(--text-xl);
+  line-height: 1.3;
+  text-transform: uppercase;
+  max-width: 30ch;
+}
+.how__photo {
+  margin: 0;
+}
+.how__photo .plate {
+  height: auto;
+  aspect-ratio: 3 / 5;
+  max-height: 600px;
+}
+
+/* Questions people ask */
+.faq {
+  padding-block: var(--section-gap-s);
+}
+.faq__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-3xl);
+  align-items: start;
+  padding-top: var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-ink);
+}
+.faq__list {
+  margin: 0;
+}
+.faq__list > div {
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.faq__list > div:first-child {
+  padding-top: 0;
+}
+.faq__list dt {
+  font: 600 var(--text-lead) / 1.3 var(--font-body);
+}
+.faq__list dd {
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--color-ink-2);
+  max-width: 60ch;
+}
+
 /* Who shows up */
 .who {
   padding-block: var(--section-gap) var(--section-gap-s);
@@ -553,10 +667,10 @@ select.input {
 }
 .who__plates {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
+  justify-items: center;
 }
 .who__plates .plate {
+  width: min(100%, 22rem);
   height: auto;
   aspect-ratio: 3 / 5;
 }
@@ -653,16 +767,17 @@ select.input {
 }
 .work__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-2xl) var(--gap-columns);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+  max-width: 60rem;
 }
 .work__item {
   margin: 0;
-  grid-column: span 4;
   min-width: 0;
 }
-.work__item--wide {
-  grid-column: span 8;
+.work__item .plate {
+  height: auto;
+  aspect-ratio: 4 / 5;
 }
 
 /* Close: the number, fitted on the ink band */
@@ -678,8 +793,18 @@ select.input {
   gap: var(--space-lg);
 }
 .close__number {
+  justify-self: start;
+  font-family: var(--font-display-2);
+  font-size: clamp(1.75rem, 7.6vw, 7.25rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--color-paper);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-bar);
+  text-underline-offset: 0.15em;
+  text-decoration-skip-ink: none;
   transition: color var(--dur-short) var(--ease-out);
 }
 .close__number:hover {
@@ -798,6 +923,9 @@ select.input {
     padding-block: var(--space-xl) var(--space-2xl);
   }
   .hero__inner,
+  .how__inner,
+  .faq__inner,
+  .field-row,
   .quote__head,
   .quote__grid,
   .who__inner {
@@ -821,9 +949,8 @@ select.input {
   .towns table:nth-child(odd) td:first-child {
     padding-left: 0;
   }
-  .work__item,
-  .work__item--wide {
-    grid-column: 1 / -1;
+  .work__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .footer__inner {
     grid-template-columns: minmax(0, 1fr);
@@ -851,6 +978,10 @@ select.input {
   }
   .towns {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .steps li {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: var(--space-md);
   }
   .towns table {
     border-left: 0;

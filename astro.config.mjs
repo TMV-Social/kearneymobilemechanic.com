@@ -4,6 +4,8 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // The dev toolbar sits over the phone dock while previewing.
+  devToolbar: { enabled: false },
   vite: {
     plugins: [tailwindcss()],
     server: {

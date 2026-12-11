@@ -15,7 +15,6 @@ import underHood from '../../images/working-on-cars.jpg';
 import truck from '../../images/truck.jpg';
 import intakeOff from '../../images/engine.jpg';
 import intakeOn from '../../images/engine2.jpg';
-import carAndTruck from '../../images/car-and-truck.jpg';
 
 const year = new Date().getFullYear();
 const outOfTown = business.towns.filter((town) => town.miles > 0);
@@ -25,11 +24,12 @@ const townColumns = Array.from({ length: columns }, (_, i) =>
   outOfTown.slice(i * perColumn, (i + 1) * perColumn)
 );
 const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
+const firstSymptom = business.symptoms[0];
 ---
 
 <Layout
-  title={`${business.name} | Traveling mechanic in ${business.area.base}, NE`}
-  description={`Traveling mechanic Isaiah Kendall fixes cars and trucks where they sit, within ${business.area.radiusMiles} miles of ${business.area.base}, Nebraska. Oil changes, brakes, plugs and batteries. Call or text ${business.phone.display}.`}
+  title={`${business.name} | Mobile mechanic who comes to you in ${business.area.base}, NE`}
+  description={`Isaiah Kendall is a mobile mechanic who drives to your car anywhere within ${business.area.radiusMiles} miles of ${business.area.base}, Nebraska. Brakes, oil changes, batteries, plugs and coils. Call or text ${business.phone.display}.`}
 >
   <a class="skip" href="#main">
     Skip to content
@@ -37,9 +37,7 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
 
   <header class="mast">
     <div class="container mast__inner">
-      <p class="mast__place">
-        Traveling mechanic, {business.area.base}, Nebraska
-      </p>
+      <p class="mast__place">Mobile mechanic, {business.area.base}, Nebraska</p>
       <a
         class="mast__brand"
         href="#top"
@@ -66,43 +64,39 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
         <div class="hero__bill">
           <h1 class="bill">
             <span class="bill__name">{business.owner}</span>
-            <span class="fit" style="--fit: 47.34">
-              Traveling
+            <span class="fit" style="--fit: 34.65">
+              The mechanic
             </span>
-            <span class="fit" style="--fit: 49.27">
-              Mechanic
+            <span class="fit" style="--fit: 34.57">
+              comes to you
             </span>
           </h1>
-          <p class="fit fit--accent" style="--fit: 16.08">
-            Auto trouble? I come to you
+          <p class="fit fit--accent" style="--fit: 13.48">
+            Skip the shop. I drive to your car
           </p>
           <p class="lead">
-            {`Oil changes, brakes, plugs and batteries, within ${business.area.radiusMiles} miles of ${business.area.base}.`}
+            {`Brakes, oil changes, batteries, plugs and coils, fixed where it’s parked within ${business.area.radiusMiles} miles of ${business.area.base}.`}
           </p>
           <div class="actions">
             <a class="btn" href="#quote">
-              Text me your job
+              Tell me what it’s doing
             </a>
             <a class="btn btn--frame" href={telHref}>
-              Call instead
+              Call {business.phone.display}
             </a>
           </div>
         </div>
 
         <div class="prices frame" id="jobs">
-          <figure
-            class="plate prices__plate"
-            data-slot="hero"
-            data-alt="Isaiah working under an open hood"
-          >
+          <figure class="plate prices__plate">
             <Image
-              src={underHood}
-              alt="Isaiah leaning under the open hood of a white Chevy pickup"
-              widths={[underHood.width]}
-              sizes="400px"
+              src={truck}
+              alt="Isaiah's white Chevy pickup with a black brush guard, the truck that comes to you"
+              widths={[truck.width]}
+              sizes="(min-width: 60rem) 520px, 100vw"
               loading="eager"
               fetchpriority="high"
-              style="object-position: 50% 42%"
+              style="object-position: 60% 55%"
             />
           </figure>
           <h2 class="prices__title">Prices</h2>
@@ -118,20 +112,68 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
             ))}
           </dl>
           <p class="prices__foot">
-            Labor ${business.laborRate} an hour. No travel charge in{' '}
-            {business.area.base}.
+            {`Labor $${business.laborRate} an hour. No travel charge in ${business.area.base}.`}
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="container how__inner">
+        <div class="how__steps">
+          <h2 id="how-title">Three steps, no tow truck</h2>
+          <ol class="steps">
+            <li>
+              <h3>Tell me what it’s doing</h3>
+              <p>
+                Squeaks, clicks, won’t start, due for oil. Plain words are fine.
+                You don’t need to know what’s wrong.
+              </p>
+            </li>
+            <li>
+              <h3>Get a price first</h3>
+              <p>
+                I text back what it should cost, travel included, and when I can
+                come.
+              </p>
+            </li>
+            <li>
+              <h3>I fix it where it’s parked</h3>
+              <p>
+                Your driveway, your work lot, the curb out front. You don’t take
+                it anywhere.
+              </p>
+            </li>
+          </ol>
+          <p class="how__promise">
+            No dumb questions. I explain what’s wrong in plain words before I
+            fix anything.
+          </p>
+        </div>
+        <figure class="how__photo">
+          <div class="plate">
+            <Image
+              src={underHood}
+              alt="Isaiah working under the hood of a pickup parked in a gravel lot"
+              widths={[underHood.width]}
+              sizes="(min-width: 60rem) 400px, 100vw"
+              style="object-position: 50% 40%"
+            />
+          </div>
+          <figcaption>
+            A repair done right where the truck was parked
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="quote grained" id="quote" aria-labelledby="quote-title">
       <div class="container">
         <div class="quote__head">
-          <h2 id="quote-title">Tell me what’s wrong</h2>
+          <h2 id="quote-title">What’s it doing?</h2>
           <p class="lead">
-            Fill this in and it turns into a text to me with everything I need.
-            Rather just talk? <a href={smsHref}>Send a plain text</a> or{' '}
+            Pick what you’ve noticed and this builds a text to me. Rather just
+            talk? <a href={smsHref}>Send a plain text</a> or{' '}
             <a href={telHref}>call</a>.
           </p>
         </div>
@@ -139,24 +181,23 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
         <div class="quote__grid">
           <form class="quote__form" data-quote novalidate>
             <fieldset class="choice">
-              <legend>The job</legend>
+              <legend>What have you noticed?</legend>
               <div class="choice__options">
-                {business.jobs.map((job, i) => (
+                {business.symptoms.map((symptom, i) => (
                   <label>
                     <input
                       type="radio"
-                      name="job"
-                      value={job.id}
+                      name="symptom"
+                      value={symptom.id}
                       checked={i === 0}
                     />
-                    <span>{job.title}</span>
+                    <span>{symptom.label}</span>
                   </label>
                 ))}
-                <label>
-                  <input type="radio" name="job" value="other" />
-                  <span>Something else</span>
-                </label>
               </div>
+              <p class="hint" data-hint aria-live="polite">
+                {firstSymptom.hint}
+              </p>
             </fieldset>
 
             <div class="field">
@@ -171,28 +212,46 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
               />
             </div>
 
-            <div class="field">
-              <label for="town">Your town</label>
-              <select class="input" id="town" name="town">
-                {business.towns.map((town) => (
-                  <option value={town.name} data-miles={town.miles}>
-                    {town.miles === 0
-                      ? `${town.name}, no travel charge`
-                      : `${town.name}, ${town.miles} miles`}
-                  </option>
-                ))}
-                <option value="">Somewhere else</option>
-              </select>
+            <div class="field-row">
+              <div class="field">
+                <label for="town">Town</label>
+                <select class="input" id="town" name="town">
+                  {business.towns.map((town) => (
+                    <option value={town.name} data-miles={town.miles}>
+                      {town.miles === 0
+                        ? `${town.name}, free travel`
+                        : `${town.name}, ${town.miles} miles`}
+                    </option>
+                  ))}
+                  <option value="">Somewhere else</option>
+                </select>
+              </div>
+              <fieldset class="choice choice--small">
+                <legend>Where is it parked?</legend>
+                <div class="choice__options">
+                  {business.parkedOptions.map((place, i) => (
+                    <label>
+                      <input
+                        type="radio"
+                        name="parked"
+                        value={place}
+                        checked={i === 0}
+                      />
+                      <span>{place}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
             </div>
 
             <div class="field">
-              <label for="problem">What’s it doing?</label>
+              <label for="problem">Anything else I should know?</label>
               <textarea
                 class="input"
                 id="problem"
                 name="problem"
                 rows="3"
-                placeholder="Grinding when I brake"
+                placeholder="Squeaks when I stop, started last week"
               ></textarea>
             </div>
 
@@ -222,10 +281,14 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
               {defaultTextBody}
             </p>
 
-            <dl class="estimate" data-estimate>
+            <dl class="estimate">
+              <div>
+                <dt>Likely job</dt>
+                <dd data-job>Brake rotors and pads</dd>
+              </div>
               <div>
                 <dt>Labor</dt>
-                <dd data-labor>$50 labor, oil and filter extra</dd>
+                <dd data-labor>$240 estimated, about four hours</dd>
               </div>
               <div>
                 <dt>Travel</dt>
@@ -233,12 +296,12 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
               </div>
               <div class="estimate__total">
                 <dt>Rough total</dt>
-                <dd data-total>About $50</dd>
+                <dd data-total>About $240</dd>
               </div>
             </dl>
             <p class="estimate__note">
-              From my posted prices. I’ll confirm the real price when I text
-              back.
+              A rough number from my posted prices. I’ll confirm the real price
+              before I come.
             </p>
 
             <div class="actions">
@@ -251,7 +314,7 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
             </div>
             <p class="preview__status" data-status aria-live="polite"></p>
 
-            <div class="qr js-only" data-qr-wrap>
+            <div class="qr js-only">
               <div class="qr__code" data-qr aria-hidden="true"></div>
               <p>
                 On a computer? Scan this with your phone and the text opens
@@ -266,54 +329,56 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
     <section class="who" id="about">
       <div class="container who__inner">
         <div class="who__plates">
-          <figure
-            class="plate frame--photo"
-            data-slot="portrait"
-            data-alt="Isaiah standing in his work clothes, full length"
-          >
+          <figure class="plate">
             <Image
               src={portrait}
               alt="Isaiah Kendall in work coveralls, standing in a field at sunset"
               widths={[portrait.width]}
               sizes="(min-width: 60rem) 300px, 50vw"
-            />
-          </figure>
-          <figure
-            class="plate frame--photo"
-            data-slot="under-hood"
-            data-alt="Isaiah working under an open hood"
-          >
-            <Image
-              src={underHood}
-              alt="Isaiah leaning under the open hood of a white Chevy pickup"
-              widths={[underHood.width]}
-              sizes="(min-width: 60rem) 300px, 50vw"
+              style="object-position: 50% 60%"
             />
           </figure>
         </div>
         <div class="who__text">
           <h2>Who shows up</h2>
           <p class="lead">
-            Me, Isaiah Kendall. You deal with me from the first text to the last
-            bolt.
+            Me, Isaiah Kendall, in the white Chevy from the badge and the top of
+            the page. You deal with me from the first text to the last bolt.
+          </p>
+          <p>
+            I’m just getting started, so there are no reviews here yet. Try me
+            once and tell me how I did.
           </p>
           <p>The cross on the badge is there on purpose.</p>
         </div>
       </div>
     </section>
 
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="container faq__inner">
+        <h2 id="faq-title">Questions people ask</h2>
+        <dl class="faq__list">
+          {business.faq.map((item) => (
+            <div>
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
     <section class="area" id="payment">
       <div class="container">
         <div class="area__head">
-          <h2>Where I’ll drive</h2>
+          <h2>Towns I drive to</h2>
           <div class="fitbox">
-            <p class="fit fit--accent" style="--fit: 17.4">
-              {business.area.base}: no travel charge
+            <p class="fit fit--accent" style="--fit: 22.71">
+              {business.area.base}: free travel
             </p>
           </div>
           <p class="lead">
-            Outside {business.area.base} it’s 50¢ a mile, there and back. Miles
-            are by road from {business.area.base}.
+            {`Outside ${business.area.base} it’s 50¢ a mile, there and back. Miles are by road from ${business.area.base}.`}
           </p>
         </div>
 
@@ -332,90 +397,41 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
                   <tr>
                     <th scope="row">{town.name}</th>
                     <td class="num">{town.miles}</td>
-                    <td class="num">${travelCharge(town.miles)}</td>
+                    <td class="num">{`$${travelCharge(town.miles)}`}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           ))}
         </div>
-
-        <dl class="particulars">
-          <div>
-            <dt>Ways to pay</dt>
-            <dd>{business.payments.join(', ')}</dd>
-          </div>
-          <div>
-            <dt>Checks</dt>
-            <dd>Not accepted</dd>
-          </div>
-        </dl>
       </div>
     </section>
 
     <section class="work" id="work">
       <div class="container">
-        <h2>From the last few jobs</h2>
+        <h2>A recent job, start to finish</h2>
         <div class="work__grid">
-          <figure class="work__item work__item--wide">
-            <div
-              class="plate frame--photo"
-              data-slot="truck"
-              data-alt="The white Chevy, side-on in daylight"
-            >
-              <Image
-                src={truck}
-                alt="White Chevy Silverado with a black brush guard, parked on fall leaves"
-                widths={[truck.width]}
-                sizes="(min-width: 60rem) 864px, 100vw"
-              />
-            </div>
-            <figcaption>The white Chevy on the badge</figcaption>
-          </figure>
           <figure class="work__item">
-            <div
-              class="plate frame--photo"
-              data-slot="intake-off"
-              data-alt="An engine with the intake manifold off"
-            >
+            <div class="plate">
               <Image
                 src={intakeOff}
                 alt="An engine bay with the intake manifold removed and tools laid on the fender"
                 widths={[intakeOff.width]}
-                sizes="(min-width: 60rem) 416px, 100vw"
+                sizes="(min-width: 60rem) 640px, 100vw"
               />
             </div>
             <figcaption>Intake off, top end open</figcaption>
           </figure>
           <figure class="work__item">
-            <div
-              class="plate frame--photo"
-              data-slot="intake-on"
-              data-alt="The same engine with the intake back on"
-            >
+            <div class="plate">
               <Image
                 src={intakeOn}
                 alt="The same engine with its intake manifold bolted back on"
                 widths={[intakeOn.width]}
-                sizes="(min-width: 60rem) 416px, 100vw"
+                sizes="(min-width: 60rem) 640px, 100vw"
               />
             </div>
             <figcaption>Intake back together</figcaption>
-          </figure>
-          <figure class="work__item work__item--wide">
-            <div
-              class="plate frame--photo"
-              data-slot="pair"
-              data-alt="Two vehicles side by side"
-            >
-              <Image
-                src={carAndTruck}
-                alt="A sedan and a white pickup, both with push bars, parked side by side on dirt"
-                widths={[carAndTruck.width]}
-                sizes="(min-width: 60rem) 864px, 100vw"
-              />
-            </div>
-            <figcaption>Two push-bar rigs, parked up</figcaption>
           </figure>
         </div>
       </div>
@@ -424,17 +440,15 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
     <section class="close" id="contact">
       <div class="container close__inner">
         <h2>Text or call</h2>
-        <div class="fitbox">
-          <a class="fit close__number" href={telHref} style="--fit: 33.22">
-            {business.phone.display}
-          </a>
-        </div>
+        <a class="close__number" href={telHref}>
+          {business.phone.display}
+        </a>
         <div class="actions">
           <a class="btn" href="#quote">
-            Text me your job
+            Tell me what it’s doing
           </a>
           <a class="btn btn--frame" href={smsHref}>
-            Plain text
+            Send a plain text
           </a>
         </div>
       </div>
@@ -459,7 +473,7 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
         <nav class="footer__links" aria-label="Footer">
           <a href="#jobs">Prices</a>
           <a href="#quote">Text me your job</a>
-          <a href="#payment">Where I’ll drive</a>
+          <a href="#payment">Towns</a>
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -475,7 +489,7 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
       Call
     </a>
     <a class="dock__text" href="#quote">
-      Text me your job
+      Text me
     </a>
   </nav>
 
@@ -485,13 +499,14 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
 
     document.documentElement.classList.add('js');
 
-    // The text builder.
     const form = document.querySelector<HTMLFormElement>('[data-quote]');
     const message = document.querySelector<HTMLElement>('[data-message]');
     const send = document.querySelector<HTMLAnchorElement>('[data-send]');
     const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
     const status = document.querySelector<HTMLElement>('[data-status]');
     const qr = document.querySelector<HTMLElement>('[data-qr]');
+    const hintOut = document.querySelector<HTMLElement>('[data-hint]');
+    const jobOut = document.querySelector<HTMLElement>('[data-job]');
     const laborOut = document.querySelector<HTMLElement>('[data-labor]');
     const travelOut = document.querySelector<HTMLElement>('[data-travel]');
     const totalOut = document.querySelector<HTMLElement>('[data-total]');
@@ -500,38 +515,45 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
     const read = () => {
       if (!form) return null;
       const data = new FormData(form);
-      const jobId = String(data.get('job') ?? '');
-      const job = business.jobs.find((j) => j.id === jobId);
+      const symptom =
+        business.symptoms.find((s) => s.id === String(data.get('symptom'))) ??
+        business.symptoms[business.symptoms.length - 1];
+      const job = business.jobs.find((j) => j.id === symptom.job);
       const townSelect = form.elements.namedItem('town') as HTMLSelectElement;
-      const option = townSelect.selectedOptions[0];
       const town = String(data.get('town') ?? '');
-      const miles = town ? Number(option?.dataset.miles ?? 0) : null;
+      const miles = town
+        ? Number(townSelect.selectedOptions[0]?.dataset.miles ?? 0)
+        : null;
       return {
+        symptom,
         job,
-        jobTitle: job ? job.title : 'Something else',
         vehicle: String(data.get('vehicle') ?? '').trim(),
         town,
         miles,
+        parked: String(data.get('parked') ?? ''),
         problem: String(data.get('problem') ?? '').trim(),
         when: String(data.get('when') ?? ''),
       };
     };
+    type Quote = NonNullable<ReturnType<typeof read>>;
 
-    const compose = (q: NonNullable<ReturnType<typeof read>>) =>
+    const compose = (q: Quote) =>
       [
         'Hi Isaiah, I found your website.',
-        `Job: ${q.jobTitle}`,
+        `What’s going on: ${q.symptom.label}`,
         q.vehicle && `Vehicle: ${q.vehicle}`,
         `Town: ${q.town || '(type your town here)'}`,
-        q.problem && `What it’s doing: ${q.problem}`,
+        q.parked && `Parked: ${q.parked}`,
+        q.problem && `Notes: ${q.problem}`,
         q.when && `When: ${q.when}`,
       ]
         .filter(Boolean)
         .join('\n');
 
-    const estimate = (q: NonNullable<ReturnType<typeof read>>) => {
+    const estimate = (q: Quote) => {
       const travel = q.miles === null ? null : travelCharge(q.miles);
       const labor = q.job ? q.job.labor : null;
+      const jobText = q.job ? q.job.title : 'I’ll figure it out';
       const laborText = !q.job
         ? 'I’ll quote it'
         : labor === null
@@ -551,7 +573,7 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
           travel === 0
             ? `$${business.laborRate} an hour`
             : `$${business.laborRate} an hour plus $${travel}`;
-      return { laborText, travelText, totalText };
+      return { jobText, laborText, travelText, totalText };
     };
 
     let qrFrame = 0;
@@ -562,6 +584,8 @@ const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
       message.textContent = body;
       send.href = smsHrefFor(body);
       const e = estimate(q);
+      if (hintOut) hintOut.textContent = q.symptom.hint;
+      if (jobOut) jobOut.textContent = e.jobText;
       if (laborOut) laborOut.textContent = e.laborText;
       if (travelOut) travelOut.textContent = e.travelText;
       if (totalOut) totalOut.textContent = e.totalText;

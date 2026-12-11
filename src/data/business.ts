@@ -54,6 +54,64 @@ export const business = {
       labor: null,
     },
   ],
+  // What people actually notice, mapped to the job it usually is. Most people
+  // don't know the job, only the symptom. DRAFT: Isaiah should approve the hints.
+  symptoms: [
+    {
+      id: 'brakes',
+      label: 'Brakes squeak or grind',
+      job: 'brakes',
+      hint: 'Squeaking usually means the pads are wearing thin. Grinding means get them looked at soon.',
+    },
+    {
+      id: 'no-start',
+      label: 'Won’t start or just clicks',
+      job: 'battery',
+      hint: 'Clicking, slow cranking or dim lights usually point to the battery.',
+    },
+    {
+      id: 'oil',
+      label: 'Due for an oil change',
+      job: 'oil',
+      hint: 'Most cars go 3,000 to 5,000 miles between changes. Check the sticker on your windshield.',
+    },
+    {
+      id: 'rough',
+      label: 'Runs rough or shakes',
+      job: 'plugs',
+      hint: 'Shaking at idle or a flashing check engine light can be worn spark plugs or coils.',
+    },
+    {
+      id: 'unsure',
+      label: 'Something else or not sure',
+      job: null,
+      hint: 'Tell me what you hear, see or smell. That’s enough to start.',
+    },
+  ],
+  parkedOptions: ['At home', 'At work', 'Somewhere else'],
+  // DRAFT: Isaiah should approve these answers.
+  faq: [
+    {
+      q: 'Do I have to bring my car anywhere?',
+      a: 'No. I drive to wherever it’s parked: your driveway, your work lot, the curb out front.',
+    },
+    {
+      q: 'What if I don’t know what’s wrong?',
+      a: 'That’s normal. Tell me what you hear, see or feel, and I’ll track it down. No dumb questions.',
+    },
+    {
+      q: 'When should I get an oil change?',
+      a: 'Most cars go 3,000 to 5,000 miles. Check the sticker on your windshield or your owner’s manual, or text me and ask.',
+    },
+    {
+      q: 'How much is travel?',
+      a: 'Nothing in Kearney. Outside town it’s 50¢ a mile, there and back. Your town is in the list below.',
+    },
+    {
+      q: 'How do I pay?',
+      a: 'Cash, Cash App, Venmo or PayPal. No checks.',
+    },
+  ],
   // Towns within 45 road miles of Kearney. Miles are one-way driving distance,
   // town center to town center (OpenStreetMap routing, December 2026).
   // DRAFT: Isaiah should confirm he'll drive to each one.
