@@ -1,0 +1,28 @@
+[
+ {
+  "shape": "Bento Grid",
+  "theme": "solstice",
+  "axes": "light/high-contrast-serif/warm",
+  "hero": "Settled",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "photographs, the user own 6, warm",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "bento/settled/edge/mast/rows/ink-band",
+  "sections": [
+   "hero",
+   "rows",
+   "bento",
+   "band-ledger",
+   "split-badge",
+   "statement-number",
+   "footer"
+  ],
+  "signature": "Isaiah twice in low light beside the phone number as the button",
+  "waived": [],
+  "prompt": "Kendall's Mobile Auto Repair one-page site",
+  "date": "2026-12-11",
+  "mode": "build"
+ }
+]

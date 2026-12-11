@@ -1,0 +1,66 @@
+---
+import '@fontsource/yeseva-one/400.css';
+import '@fontsource/archivo/400.css';
+import '@fontsource/archivo/500.css';
+import '@fontsource/archivo-narrow/600.css';
+import '../styles/site.css';
+import logo from '../../images/logo.png';
+import { getImage } from 'astro:assets';
+import { business } from '../data/business';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const site = Astro.site;
+const shareLogo = await getImage({ src: logo, width: 600, format: 'png' });
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const shareImage = site ? new URL(shareLogo.src, site).href : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: business.name,
+  founder: { '@type': 'Person', name: business.owner },
+  telephone: business.phone.e164,
+  paymentAccepted: business.payments.join(', '),
+  ...(canonical && { url: canonical }),
+  ...(shareImage && { image: shareImage, logo: shareImage }),
+  ...(business.towns.length > 0 && {
+    areaServed: business.towns.map((town) => ({ '@type': 'City', name: town })),
+  }),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4ead9" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body {
+    overflow-x: clip;
+  }
+</style>

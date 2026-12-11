@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# business-card QR output
+qr/
+
+# hallmark render screenshots
+.hallmark/shots/

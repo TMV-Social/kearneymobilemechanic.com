@@ -1,16 +1,246 @@
 ---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { business, smsHref, telHref } from '../data/business';
+
+import logo from '../../images/logo.png';
+import portrait from '../../images/kendall.jpg';
+import underHood from '../../images/working-on-cars.jpg';
+import truck from '../../images/truck.jpg';
+import intakeOff from '../../images/engine.jpg';
+import intakeOn from '../../images/engine2.jpg';
+import carAndTruck from '../../images/car-and-truck.jpg';
+
+const year = new Date().getFullYear();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title={`${business.name} | Call or text ${business.phone.display}`}
+  description="Isaiah Kendall fixes cars and trucks where they sit. Call or text to get on the schedule."
+>
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a
+        class="nav__brand"
+        href="#top"
+        aria-label={`${business.name}, back to top`}
+      >
+        <Image
+          src={logo}
+          alt=""
+          widths={[48, 96]}
+          sizes="48px"
+          class="nav__mark"
+        />
+        <span class="nav__name">{business.name}</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#jobs">Jobs</a>
+        <a href="#work">Work</a>
+        <a href="#payment">Payment</a>
+      </nav>
+      <a class="nav__call" href={telHref}>
+        Call Isaiah
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1>Your driveway is the shop.</h1>
+          <p class="lead">
+            I’m Isaiah Kendall. I fix cars and trucks where they sit.
+          </p>
+          <div class="actions">
+            <a class="btn" href={telHref}>
+              Call {business.phone.display}
+            </a>
+            <a class="btn btn--secondary" href={smsHref}>
+              Send a text
+            </a>
+          </div>
+        </div>
+        <div class="hero__photos">
+          <figure class="photo photo--tall">
+            <Image
+              src={portrait}
+              alt="Isaiah Kendall in brown work coveralls, standing in a field at sunset"
+              widths={[portrait.width]}
+              sizes="(min-width: 60rem) 300px, 50vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </figure>
+          <figure class="photo photo--tall">
+            <Image
+              src={underHood}
+              alt="Isaiah leaning under the open hood of a white Chevy pickup"
+              widths={[underHood.width]}
+              sizes="(min-width: 60rem) 300px, 50vw"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="jobs" id="jobs">
+      <div class="container jobs__inner">
+        <div class="head">
+          <h2>Jobs I’ll drive out for</h2>
+          <p class="lead">Don’t see yours? Text me and ask.</p>
+        </div>
+        <ul class="jobs__list">
+          {business.jobs.map((job) => (
+            <li>
+              <h3>{job.title}</h3>
+              <p>{job.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="container">
+        <div class="head">
+          <h2>Under the hood lately</h2>
+          <p class="lead">Real jobs, straight off my phone.</p>
+        </div>
+        <div class="bento">
+          <figure class="photo bento__truck">
+            <Image
+              src={truck}
+              alt="White Chevy Silverado with a black brush guard, parked on fall leaves"
+              widths={[truck.width]}
+              sizes="(min-width: 60rem) 736px, 100vw"
+            />
+            <figcaption>The white Chevy on the badge</figcaption>
+          </figure>
+          <figure class="photo bento__off">
+            <Image
+              src={intakeOff}
+              alt="An engine bay with the intake manifold removed and tools laid on the fender"
+              widths={[intakeOff.width]}
+              sizes="(min-width: 60rem) 528px, 100vw"
+              style="object-position: 50% 45%"
+            />
+            <figcaption>Intake off, top end open</figcaption>
+          </figure>
+          <figure class="photo bento__pair">
+            <Image
+              src={carAndTruck}
+              alt="A sedan and a white pickup, both with push bars, parked side by side on dirt"
+              widths={[carAndTruck.width]}
+              sizes="(min-width: 60rem) 416px, 50vw"
+            />
+          </figure>
+          <figure class="photo bento__on">
+            <Image
+              src={intakeOn}
+              alt="The same engine with its intake manifold bolted back on"
+              widths={[intakeOn.width]}
+              sizes="(min-width: 60rem) 304px, 50vw"
+              style="object-position: 50% 40%"
+            />
+            <figcaption>Intake back together</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="details" id="payment">
+      <div class="container details__inner">
+        <div class="head">
+          <h2>Before I head your way</h2>
+          <p class="lead">Not sure you’re in range? Text me your town.</p>
+        </div>
+        <dl class="ledger">
+          <div>
+            <dt>Towns I cover</dt>
+            <dd>
+              {business.towns.length > 0 ? (
+                business.towns.join(', ')
+              ) : (
+                <span class="fill" data-fill="towns">
+                  Towns to be announced
+                </span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>Ways to pay</dt>
+            <dd>{business.payments.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>Checks</dt>
+            <dd>Not accepted</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="container about__inner">
+        <Image
+          src={logo}
+          alt="The Kendall's Mobile Auto Repair badge: a white Chevy inside a gear, a cross on top, two crossed wrenches below"
+          widths={[440, logo.width]}
+          sizes="(min-width: 60rem) 440px, 70vw"
+          class="about__badge"
+        />
+        <div class="about__text">
+          <h2>You’ll be talking to me</h2>
+          <p class="lead">
+            When you call or text, you get Isaiah, the same guy who shows up and
+            turns the wrench.
+          </p>
+          <p>The cross on the badge is there on purpose.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" id="contact">
+      <div class="container close__inner">
+        <h2>Text me what it’s doing</h2>
+        <div class="close__side">
+          <p class="lead">
+            The year, make and model, and what you’re hearing or seeing.
+          </p>
+          <div class="actions">
+            <a class="btn btn--secondary" href={smsHref}>
+              Start a text
+            </a>
+            <a class="btn btn--secondary" href={telHref}>
+              Call instead
+            </a>
+          </div>
+        </div>
+        <a class="close__number" href={telHref}>
+          {business.phone.display}
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__mark">{business.name}</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#jobs">Jobs</a>
+        <a href="#work">Work</a>
+        <a href="#payment">Payment</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer__legal">
+        © {year} {business.name}
+      </p>
+    </div>
+  </footer>
+</Layout>
