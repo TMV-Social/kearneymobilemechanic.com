@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import {
   business,
+  suggestWhen,
   defaultTextBody,
   smsHref,
   telHref,
@@ -24,7 +25,11 @@ const perColumn = Math.ceil(outOfTown.length / columns);
 const townColumns = Array.from({ length: columns }, (_, i) =>
   outOfTown.slice(i * perColumn, (i + 1) * perColumn)
 );
-const whenOptions = ['As soon as I can', 'This week', 'I’m flexible'];
+const whenOptions = business.whenOptions;
+const firstWhen = suggestWhen(
+  business.symptoms[0].id,
+  business.parkedOptions[0]
+);
 const firstSymptom = business.symptoms[0];
 // Placeholder reviews show on the dev server only, never in a production build.
 const reviews = business.reviews.filter(
@@ -309,18 +314,21 @@ const reviews = business.reviews.filter(
                 <span class="step">5</span>When
               </legend>
               <div class="choice__options">
-                {whenOptions.map((when, i) => (
+                {whenOptions.map((when) => (
                   <label>
                     <input
                       type="radio"
                       name="when"
                       value={when}
-                      checked={i === 0}
+                      checked={when === firstWhen.when}
                     />
                     <span>{when}</span>
                   </label>
                 ))}
               </div>
+              <p class="field__help" data-when-why aria-live="polite">
+                {`Picked for you: ${firstWhen.why} Change it if you like.`}
+              </p>
             </fieldset>
             <a class="btn btn--frame quote__next" href="#preview-title">
               Check your text and send it
@@ -565,7 +573,12 @@ const reviews = business.reviews.filter(
 
   <script>
     import QRCode from 'qrcode';
-    import { business, smsHrefFor, travelCharge } from '../data/business';
+    import {
+      business,
+      smsHrefFor,
+      suggestWhen,
+      travelCharge,
+    } from '../data/business';
 
     document.documentElement.classList.add('js');
 
@@ -700,6 +713,33 @@ const reviews = business.reviews.filter(
     };
     townInput?.addEventListener('change', syncZip);
     syncZip();
+
+    // Suggest "when" from the job and where the car is, until the visitor
+    // picks a time themselves.
+    const whyOut = form?.querySelector<HTMLElement>('[data-when-why]');
+    let whenPicked = false;
+    const syncWhen = () => {
+      if (!form || whenPicked) return;
+      const data = new FormData(form);
+      const s = suggestWhen(
+        String(data.get('symptom')),
+        String(data.get('parked'))
+      );
+      const radio = form.querySelector<HTMLInputElement>(
+        `input[name="when"][value="${CSS.escape(s.when)}"]`
+      );
+      if (radio) radio.checked = true;
+      if (whyOut)
+        whyOut.textContent = `Picked for you: ${s.why} Change it if you like.`;
+    };
+    form?.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'when') {
+        whenPicked = true;
+        if (whyOut) whyOut.textContent = '';
+      } else if (t.name === 'symptom' || t.name === 'parked') syncWhen();
+    });
+    syncWhen();
 
     form?.addEventListener('input', update);
     form?.addEventListener('change', update);

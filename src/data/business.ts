@@ -89,6 +89,7 @@ export const business = {
     },
   ],
   parkedOptions: ['At home', 'At work', 'Somewhere else'],
+  whenOptions: ['As soon as I can', 'This week', 'I’m flexible'],
   // Real customer reviews go here. A review marked `placeholder: true` is a
   // made-up stand-in for the layout: it only renders on the dev server and is
   // left out of every production build, so it can never go live by accident.
@@ -158,6 +159,28 @@ export const business = {
 export function travelCharge(miles: number): number {
   const counted = business.travelRoundTrip ? miles * 2 : miles;
   return Math.round(counted * business.travelPerMile);
+}
+
+/**
+ * A sensible "when" for the job, so not every request lands as ASAP.
+ * Most jobs can wait for this week; a car that won't start away from home
+ * leaves someone stuck, so that one goes to the front of the line.
+ */
+export function suggestWhen(symptomId: string, parked: string) {
+  const stuck = symptomId === 'no-start' && parked !== 'At home';
+  if (stuck)
+    return {
+      when: 'As soon as I can',
+      why: 'A car that won’t start away from home usually can’t wait.',
+    };
+  if (symptomId === 'no-start')
+    return {
+      when: 'This week',
+      why: 'It’s at home, so it can usually wait a day or two.',
+    };
+  if (symptomId === 'oil')
+    return { when: 'This week', why: 'An oil change can wait a few days.' };
+  return { when: 'This week', why: 'Most jobs like this can wait a few days.' };
 }
 
 export const defaultTextBody =
