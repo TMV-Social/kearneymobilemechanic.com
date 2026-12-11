@@ -31,3 +31,7 @@ qr/
 
 # wrangler local state
 .wrangler/
+
+# private source material (client texts, personal photos)
+source-conversation.json
+images/people.jpg

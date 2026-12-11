@@ -4,8 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  // Swap for Isaiah's domain once it's bought.
-  site: 'https://kendalls-mobile-auto-repair.pages.dev',
+  site: 'https://kearneymobilemechanic.com',
   // The dev toolbar sits over the phone dock while previewing.
   devToolbar: { enabled: false },
   vite: {
