@@ -1,8 +1,3 @@
-// Makes the business-card QR code once the site has its real address.
-//
-//   npm run qr -- https://example.com
-//
-// Writes qr/kendall-qr.svg (for the printer) and qr/kendall-qr.png (2000px).
 import console from 'node:console';
 import { mkdir } from 'node:fs/promises';
 import process from 'node:process';
