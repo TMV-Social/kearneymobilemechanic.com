@@ -1,4 +1,10 @@
+// Everything the page says about the business lives here, so Isaiah's answers
+// can be dropped in without touching the layout. Source: Isaiah's "Business
+// details" note and the first conversation.
+
 export const business = {
+  // Flip to true once Isaiah has approved the site. While false, search engines
+  // are asked not to index it, so the draft preview link stays out of Google.
   launched: true,
   name: "Kendall's Mobile Auto Repair",
   owner: 'Isaiah Kendall',
@@ -10,12 +16,16 @@ export const business = {
     base: 'Kearney',
     region: 'NE',
     radiusMiles: 45,
+    // Kearney, Nebraska, for search engines' service-area circle.
     lat: 40.6993,
     lng: -99.0832,
   },
+  // Isaiah: "No mileage charge to those in Kearney. 50 cents a mile to those
+  // outside of Kearney." Counted round trip (confirmed with Cody).
   travelPerMile: 0.5,
   travelRoundTrip: true,
   laborRate: 60,
+  // Straight from Isaiah: "Cash, Cash app, Venmo, Paypal, No Checks".
   payments: ['Cash', 'Cash App', 'Venmo', 'PayPal'],
   jobs: [
     {
@@ -47,6 +57,8 @@ export const business = {
       labor: null,
     },
   ],
+  // What people actually notice, mapped to the job it usually is. Most people
+  // don't know the job, only the symptom. DRAFT: Isaiah should approve the hints.
   symptoms: [
     {
       id: 'brakes',
@@ -81,6 +93,9 @@ export const business = {
   ],
   parkedOptions: ['At home', 'At work', 'Somewhere else'],
   whenOptions: ['As soon as I can', 'This week', 'I’m flexible'],
+  // Real customer reviews go here. A review marked `placeholder: true` is a
+  // made-up stand-in for the layout and is never rendered, so it can't go live
+  // by accident.
   reviews: [
     {
       quote:
@@ -90,6 +105,7 @@ export const business = {
       placeholder: true,
     },
   ] as { quote: string; name: string; town: string; placeholder?: boolean }[],
+  // DRAFT: Isaiah should approve these answers.
   faq: [
     {
       q: 'Do I have to bring my car anywhere?',
@@ -112,6 +128,11 @@ export const business = {
       a: 'Cash, Cash App, Venmo or PayPal. No checks.',
     },
   ],
+  // Towns within 45 road miles of Kearney. Miles are one-way driving distance,
+  // town center to town center (OpenStreetMap routing, December 2026).
+  // ZIPs from the US Postal Service list (zippopotam.us). Kearney has several
+  // (68845, 68847 and more), so the visitor types theirs.
+  // DRAFT: Isaiah should confirm he'll drive to each one.
   towns: [
     { name: 'Kearney', miles: 0, zip: '' },
     { name: 'Riverdale', miles: 8, zip: '68870' },
@@ -137,11 +158,17 @@ export const business = {
   ],
 } as const;
 
+/** Travel charge in whole dollars for a one-way distance from Kearney. */
 export function travelCharge(miles: number): number {
   const counted = business.travelRoundTrip ? miles * 2 : miles;
   return Math.round(counted * business.travelPerMile);
 }
 
+/**
+ * A sensible "when" for the job, so not every request lands as ASAP.
+ * Most jobs can wait for this week; a car that won't start away from home
+ * leaves someone stuck, so that one goes to the front of the line.
+ */
 export function suggestWhen(symptomId: string, parked: string) {
   const stuck = symptomId === 'no-start' && parked !== 'At home';
   if (stuck)
@@ -166,4 +193,5 @@ export const smsHrefFor = (body: string) =>
   `sms:${business.phone.e164}?&body=${encodeURIComponent(body)}`;
 
 export const telHref = `tel:${business.phone.e164}`;
+// "?&body=" is the form both iOS and Android Messages accept.
 export const smsHref = smsHrefFor(defaultTextBody);
