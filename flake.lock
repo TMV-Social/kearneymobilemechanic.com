@@ -164,16 +164,18 @@
         ]
       },
       "locked": {
-        "lastModified": 1796940020,
-        "narHash": "sha256-QUDPj0Nr9yCcEFjrgRi8OE03cr70wvGWYkiDyAB53e8=",
+        "dir": "playbook",
+        "lastModified": 1797275998,
+        "narHash": "sha256-0stYV9lJK7ouiSFOCZXOtGxoS1+R45jEwscgrU30yqI=",
         "owner": "Cody-W-Tucker",
-        "repo": "dev-templates",
-        "rev": "52967610c74052b9fd43d764268aa915a74426ea",
+        "repo": "Cognitive-Assistant",
+        "rev": "5fc54ebcafe7e26c6b31dcf66ca2f537ae30e10e",
         "type": "github"
       },
       "original": {
+        "dir": "playbook",
         "owner": "Cody-W-Tucker",
-        "repo": "dev-templates",
+        "repo": "Cognitive-Assistant",
         "type": "github"
       }
     },
