@@ -12,12 +12,15 @@ import { business } from '../data/business';
 interface Props {
   title: string;
   description: string;
+  indexable?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, indexable = true } = Astro.props;
+const indexed = business.launched && indexable;
 const site = Astro.site;
 const shareLogo = await getImage({ src: logo, width: 600, format: 'png' });
-const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const canonical =
+  site && indexable ? new URL(Astro.url.pathname, site).href : undefined;
 const shareImage = site ? new URL(shareLogo.src, site).href : undefined;
 
 const jsonLd = {
@@ -54,7 +57,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!business.launched && <meta name="robots" content="noindex, nofollow" />}
+    {!indexed && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#ebe3d0" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
