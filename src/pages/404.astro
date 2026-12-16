@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { business, smsHref, telHref } from '../data/business';
+---
+
+<Layout
+  title={`Page not found | ${business.name}`}
+  description={`This page isn’t here. Call or text ${business.phone.display} for a mobile mechanic in ${business.area.base}, Nebraska.`}
+  indexable={false}
+>
+  <main id="main" class="container missing">
+    <p class="lead">{business.name}</p>
+    <h1>This page isn’t here</h1>
+    <p class="lead">
+      If your car needs work, call or text and tell me what it’s doing.
+    </p>
+    <div class="actions">
+      <a class="btn" href={telHref}>
+        Call {business.phone.display}
+      </a>
+      <a class="btn btn--frame" href={smsHref}>
+        Send a text
+      </a>
+    </div>
+    <p>
+      <a href="/">See prices and towns on the home page</a>
+    </p>
+  </main>
+</Layout>
+
+<style>
+  .missing {
+    display: grid;
+    gap: var(--space-lg);
+    align-content: center;
+    min-height: 100svh;
+    padding-block: var(--space-2xl);
+  }
+
+  .missing h1 {
+    font-family: var(--font-display-2);
+    font-size: var(--text-section);
+    line-height: 1.1;
+  }
+</style>

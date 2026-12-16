@@ -1,10 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://kearneymobilemechanic.com',
+  integrations: [sitemap()],
   // The dev toolbar sits over the phone dock while previewing.
   devToolbar: { enabled: false },
   vite: {

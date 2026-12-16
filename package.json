@@ -20,6 +20,7 @@
     "deploy": "astro build && wrangler pages deploy dist --project-name kendalls-mobile-auto-repair --branch main"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/archivo-narrow": "^5.3.1",
     "@fontsource/bevan": "^5.3.1",
     "@fontsource/six-caps": "^5.3.1",
