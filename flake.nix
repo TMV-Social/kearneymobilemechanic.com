@@ -46,8 +46,17 @@
       };
 
       packages = forEachSupportedSystem (
-        { system, ... }:
+        { pkgs, system }:
         {
+          lint = pkgs.writeShellApplication {
+            name = "lint";
+            bashOptions = [
+              "errexit"
+              "pipefail"
+            ];
+            runtimeInputs = [ pkgs.nodejs ];
+            text = builtins.readFile (scriptDir + "/verify.sh");
+          };
           turn-check = inputs.playbook.packages.${system}.playbook-turn-check;
           skills = inputs.playbook.packages.${system}.playbook-skills;
         }
