@@ -10,10 +10,12 @@
 
   inputs = {
     nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
-    # nixperf: ignore[PERF078]
     kiwari = {
       url = "github:Cody-W-Tucker/kiwari";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        llm-agents.inputs.nixpkgs.follows = "nixpkgs";
+      };
     };
   };
 
