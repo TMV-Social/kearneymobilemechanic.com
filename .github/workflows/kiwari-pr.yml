@@ -1,0 +1,16 @@
+name: Kiwari PR
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  pr-gate:
+    name: Kiwari PR gate
+    uses: Cody-W-Tucker/kiwari/.github/workflows/pr-gate.yml@f23eb28660d7a43cf46941af2d899becb17e8880
+  verify:
+    name: Kiwari CI
+    permissions:
+      contents: read
+    uses: Cody-W-Tucker/kiwari/.github/workflows/verify.yml@f23eb28660d7a43cf46941af2d899becb17e8880

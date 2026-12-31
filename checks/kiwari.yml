@@ -1,0 +1,13 @@
+languages:
+  - bash
+  - javascript
+  - nix
+  - tsx
+  - typescript
+off:
+  no-comments-javascript:
+    reason: 'comments hold client approvals and price sources; clear them through kiwari comments in their own change'
+    kiwari: b512d0a1472ec0b0
+  no-comments-typescript:
+    reason: 'comments hold client approvals and price sources; clear them through kiwari comments in their own change'
+    kiwari: 3adee97af307ea3d
