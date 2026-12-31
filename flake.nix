@@ -27,9 +27,8 @@
         "aarch64-linux"
       ];
       scriptDir = ./scripts;
-      loadWorkarounds =
-        if builtins.pathExists ./workarounds.nix then import ./workarounds.nix else _: { };
-      needs = if builtins.pathExists ./needs.nix then import ./needs.nix else { };
+      loadWorkarounds = import ./workarounds.nix;
+      needs = import ./needs.nix;
       perSystem = lib.genAttrs supportedSystems (
         system:
         let
